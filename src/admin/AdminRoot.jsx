@@ -5,6 +5,10 @@ import {
   RefreshCw, RotateCcw, Search, ShieldCheck, Sparkles, StickyNote, Trash2, TriangleAlert, X,
 } from "lucide-react";
 import { getSupabase } from "../../lib/supabase";
+import "@fontsource/firago/400.css";
+import "@fontsource/firago/500.css";
+import "@fontsource/firago/600.css";
+import "@fontsource/firago/700.css";
 import "./admin.css";
 
 let supabase = null;
@@ -218,6 +222,13 @@ function LoginScreen() {
 
       <main className="adm-login-form">
         <form className="adm-login-card" onSubmit={submit} noValidate>
+          <div className="adm-login-mlogo">
+            <img src="/logo.webp" alt="" />
+            <div>
+              <b>ირმა ხვიჩიას</b>
+              <span>რეაბილიტაციის ცენტრი</span>
+            </div>
+          </div>
           <h1>კეთილი იყოს თქვენი მობრძანება</h1>
           <p>შედით თანამშრომლის ანგარიშით</p>
 
@@ -647,6 +658,7 @@ function AdminPanel({ email }) {
         </div>
       </header>
 
+      <div className="adm-band" aria-hidden="true" />
       <main className="adm-main">
         <div className="adm-hello">
           <div>
