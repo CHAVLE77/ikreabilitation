@@ -7,6 +7,22 @@
   font-weight: 500;
   src: url('/fonts/noto-sans-georgian-v48-georgian-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
+/* FiraGO (OFL) — hero სექციის ფონტი. მხოლოდ ქართული + ლათინური სიმბოლოები (~38KB).
+   ორი ფაილი ფარავს ყველა წონას: 500 → 400–599, 700 → 600–900 */
+@font-face {
+  font-display: swap;
+  font-family: 'FiraGO Geo';
+  font-style: normal;
+  font-weight: 400 599;
+  src: url('/fonts/firago-geo-500.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'FiraGO Geo';
+  font-style: normal;
+  font-weight: 600 900;
+  src: url('/fonts/firago-geo-700.woff2') format('woff2');
+}
 /* noto-sans-georgian-600 - georgian */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */

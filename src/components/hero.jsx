@@ -286,7 +286,7 @@ export default function Hero() {
           flex-direction: column;
           overflow: hidden;
           color: #fff;
-          font-family: 'Inter', 'Noto Sans Georgian', system-ui, sans-serif;
+          font-family: 'FiraGO Geo', 'Noto Sans Georgian', system-ui, sans-serif;
           isolation: isolate;
           background: #050b1e;
         }
@@ -300,6 +300,7 @@ export default function Hero() {
         }
         .slide--active { opacity: 1; z-index: 2; }
         .slide--prev { opacity: 0; z-index: 1; }
+        .slide picture { display: block; width: 100%; height: 100%; }
         .slide-img {
           width: 100%; height: 100%;
           object-fit: cover; object-position: center 30%;
@@ -395,12 +396,12 @@ export default function Hero() {
 
         /* ─── HEADING ─── */
         .hero-heading {
-          font-family: 'Inter', 'Noto Sans Georgian', system-ui, sans-serif;
+          font-family: 'FiraGO Geo', 'Noto Sans Georgian', system-ui, sans-serif;
           font-size: clamp(2rem, 4.2vw, 4.4rem);
-          font-weight: 800;
+          font-weight: 700;
           color: #fff;
-          line-height: 1.08;
-          letter-spacing: -0.015em;
+          line-height: 1.1;
+          letter-spacing: -0.01em;
           margin: 0;
           word-break: keep-all;
           overflow-wrap: break-word;
@@ -483,7 +484,7 @@ export default function Hero() {
           width: 1.5em; height: 1.5em;
         }
         .quote-text {
-          font-family: 'Inter', 'Noto Sans Georgian', system-ui, sans-serif;
+          font-family: 'FiraGO Geo', 'Noto Sans Georgian', system-ui, sans-serif;
           font-size: clamp(0.85rem, 1.2vw, 1.3rem);
           font-weight: 500; font-style: italic;
           color: rgba(255, 255, 255, 0.96);
