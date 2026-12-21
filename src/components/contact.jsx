@@ -134,6 +134,27 @@ function BranchExplorer({ branches, visible }) {
   // ერთხელ ჩატვირთული რუკები მეხსიერებაში რჩება — ფილიალებს შორის
   // გადართვისას iframe თავიდან აღარ იტვირთება
   const [loadedMaps, setLoadedMaps] = useState(() => [branches[0].id]);
+  // Google-ის რუკა ჩარჩოს ზომის ცვლილებას (მაგ. ეკრანის მობრუნება) ყოველთვის
+  // ვერ ერგება და პატარა კუთხეში რჩება — ზომის შეცვლისას რუკას თავიდან ვხატავთ
+  const previewRef = useRef(null);
+  const [mapSizeKey, setMapSizeKey] = useState("");
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let timer;
+    let last = null; // პირველი გაზომვა მხოლოდ იმახსოვრებს ზომას, რუკას არ ტვირთავს თავიდან
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const size = `${Math.round(width)}x${Math.round(height)}`;
+      if (last === null) { last = size; return; }
+      if (size === last) return;
+      last = size;
+      clearTimeout(timer);
+      timer = setTimeout(() => setMapSizeKey(size), 400);
+    });
+    ro.observe(el);
+    return () => { clearTimeout(timer); ro.disconnect(); };
+  }, []);
   const selectBranch = (b) => {
     setSelected(b);
     setLoadedMaps((ids) => (ids.includes(b.id) ? ids : [...ids, b.id]));
@@ -203,12 +224,12 @@ function BranchExplorer({ branches, visible }) {
           <h3 className="bx-detail-title">{selected.name} — {selected.city}</h3>
           <p className="bx-detail-address">{selected.address}</p>
  
-          <div className="bx-detail-preview">
+          <div className="bx-detail-preview" ref={previewRef}>
             {branches
               .filter((b) => loadedMaps.includes(b.id))
               .map((b) => (
                 <iframe
-                  key={b.id}
+                  key={`${b.id}-${mapSizeKey}`}
                   src={b.mapEmbed}
                   loading="lazy"
                   title={`${b.name} — რუკა`}
