@@ -1,5 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
-import { supabase } from "../../lib/supabase";
+import { getSupabase } from "../../lib/supabase";
+
+let supabase = null;
+try {
+  supabase = getSupabase();
+} catch {
+  supabase = null;
+}
 
 /* ─────────────────────────────────────────────── */
 /* Helpers */
@@ -50,7 +57,6 @@ const IconTag     = ({ size = 13 }) => <svg width={size} height={size} viewBox="
 /* Global Styles */
 /* ─────────────────────────────────────────────── */
 const GLOBAL_STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800;900&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Noto Sans Georgian', sans-serif; }
 
@@ -112,12 +118,12 @@ function LoginScreen({ onLogin }) {
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
       if (error) {
-        setErr(error.message);
+        setErr("ელ-ფოსტა ან პაროლი არასწორია");
         setLoading(false);
       } else {
         onLogin();
       }
-    } catch (error) {
+    } catch {
       setErr("კავშირის შეცდომა. გთხოვთ შეამოწმოთ ინტერნეტი.");
       setLoading(false);
     }
@@ -674,7 +680,6 @@ function AdminPanel({ onLogout }) {
         "postgres_changes",
         { event: "*", schema: "public", table: "submissions" },
         (payload) => {
-          console.log("Real-time change detected:", payload);
           if (payload.eventType === "INSERT") {
             setSubmissions(prev => {
               if (prev.some(s => s.id === payload.new.id)) return prev;
@@ -690,9 +695,7 @@ function AdminPanel({ onLogout }) {
           });
         }
       )
-      .subscribe((status) => {
-        console.log("Realtime channel status:", status);
-      });
+      .subscribe();
 
     return () => {
       clearTimeout(timer);
@@ -708,7 +711,7 @@ function AdminPanel({ onLogout }) {
       const { error } = await supabase.from("submissions").update({ status: "confirmed" }).eq("id", id);
       if (error) throw error;
       showToast("განაცხადი წარმატებით დადასტურდა ✓");
-    } catch (error) {
+    } catch {
       fetchSubmissions(true);
       showToast("შეცდომა დადასტურებისას", "error");
     }
@@ -748,7 +751,7 @@ function AdminPanel({ onLogout }) {
       setEditTarget(null);
       setSelected(null);
       showToast("სტატუსი წარმატებით განახლდა ✓");
-    } catch (error) {
+    } catch {
       fetchSubmissions(true);
       showToast("შეცდომა სტატუსის განახლებისას", "error");
     }
@@ -766,7 +769,7 @@ function AdminPanel({ onLogout }) {
       setDeleteTarget(null);
       setSelected(null);
       showToast("განაცხადი წაშლილია", "error");
-    } catch (error) {
+    } catch {
       fetchSubmissions(true);
       showToast("შეცდომა წაშლისას", "error");
     }
@@ -1024,6 +1027,10 @@ export default function AdminRoot() {
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
+    if (!supabase) {
+      setChecking(false);
+      return;
+    }
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) setLoggedIn(true);
       setChecking(false);
@@ -1033,6 +1040,12 @@ export default function AdminRoot() {
     });
     return () => subscription.unsubscribe();
   }, []);
+
+  if (!supabase) return (
+    <div style={{ minHeight:"100vh", background:"#060F20", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", padding:24, textAlign:"center", fontFamily:"'Noto Sans Georgian',sans-serif" }}>
+      სერვერთან კავშირი არ არის კონფიგურირებული. გთხოვთ დაუკავშირდეთ საიტის ადმინისტრატორს.
+    </div>
+  );
 
   if (checking) return (
     <div style={{ minHeight:"100vh", background:"#060F20", display:"flex", alignItems:"center", justifyContent:"center" }}>

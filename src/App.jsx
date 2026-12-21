@@ -88,13 +88,32 @@ function HomePage() {
 /* App */
 /* ───────────────────────────── */
 
+const PAGE_TITLES = {
+  "/": "ირმა ხვიჩიას რეაბილიტაციის ცენტრი | პროფესიონალური რეაბილიტაცია",
+  "/about": "ჩვენს შესახებ | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/services": "სერვისები | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/team": "სპეციალისტები | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/gallery": "გალერეა | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/contact": "კონტაქტი | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/fizio": "ფიზიოთერაპია | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/fizikuri": "ფიზიკური თერაპია | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+  "/admin": "ადმინ პანელი",
+};
+
 function App() {
-  const isAdmin = location.pathname.startsWith("/admin");
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith("/admin");
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[pathname] || PAGE_TITLES["/"];
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = "https://ikrehabilitation.netlify.app" + pathname;
+  }, [pathname]);
 
   return (
     <>
       <ScrollToTop />
-      <PageLoader /> {/* ← ეს დაამატე */}
+      <PageLoader />
 
       {!isAdmin && <Navbar />}
 
@@ -114,7 +133,7 @@ function App() {
           <Route path="/admin" element={<AdminRoot />} />
 
           {/* fallback */}
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </>

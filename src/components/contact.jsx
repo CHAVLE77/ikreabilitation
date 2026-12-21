@@ -266,6 +266,13 @@ export default function Contact() {
   const handleSubmit = async (e) => {
   e.preventDefault();
   setError("");
+
+  // honeypot: ადამიანი ამ ფარულ ველს ვერ ხედავს, ბოტი კი ავსებს
+  if (e.currentTarget.elements.website?.value) {
+    setSent(true);
+    return;
+  }
+
   setLoading(true);
 
   // Validate required fields
@@ -302,17 +309,17 @@ export default function Contact() {
     };
 
     // Supabase-ს mარტო აქ ვტვირთავთ, submit-ის დროს
-    const { getSupabase } = await import( "../../lib/supabase");
-    const supabase = await getSupabase();
+    const { getSupabase } = await import("../../lib/supabase");
+    const supabase = getSupabase();
 
-    const { data, error } = await supabase
+    // .select() აღარ ვიძახებთ — ანონიმურ ვიზიტორს ცხრილის წაკითხვის უფლება არ აქვს
+    const { error } = await supabase
       .from("submissions")
-      .insert([submissionData])
-      .select();
+      .insert([submissionData]);
 
     if (error) {
       console.error("Supabase error:", error);
-      setError(`მონაცემების გაგზავნა ვერ მოხერხდა: ${error.message}`);
+      setError("განაცხადის გაგზავნა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან ან დაგვირეკოთ.");
       setLoading(false);
       return;
     }
@@ -409,6 +416,14 @@ export default function Contact() {
                   <p className="ct-form-sub">დაგიკავშირდებით მოკლე ხანში</p>
                 </div>
                 <form className="ct-form" onSubmit={handleSubmit}>
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                  />
                   <div className="ct-field-row">
                     <div className="ct-field">
                       <label htmlFor="ct-name">სახელი *</label>

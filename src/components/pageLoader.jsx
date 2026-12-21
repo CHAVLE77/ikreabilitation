@@ -7,16 +7,25 @@ import logo from "/public/ikr.webp"; // ← ლოგოს გზა შეა�
  * პროგრესის ხაზი ივსება, შემდეგ ლოგო ოდნავ იზრდება და ეკრანი ქრება. ~1.8 წამი.
  */
 
-const DURATION = 1800; // ms — შეგიძლია შეცვალო
+const DURATION = 900; // ms — შეგიძლია შეცვალო
 
 const BLUE = "#0B5CC6";
 const YELLOW = "#FFC629";
 
 export default function PageLoader() {
   // მხოლოდ საიტის გახსნისას და მხოლოდ მთავარ გვერდზე
-  const [active, setActive] = useState(
-    () => window.location.pathname === "/"
-  );
+  // მხოლოდ სესიის პირველ ვიზიტზე; reduced-motion-ის დროს საერთოდ არა
+  const [active, setActive] = useState(() => {
+    if (window.location.pathname !== "/") return false;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+    try {
+      if (sessionStorage.getItem("ikr-loader-shown")) return false;
+      sessionStorage.setItem("ikr-loader-shown", "1");
+    } catch {
+      /* sessionStorage მიუწვდომელია */
+    }
+    return true;
+  });
 
   // სანამ ლოადერი ჩანს, სქროლს ვბლოკავთ და თავში ვაჩერებთ
   useEffect(() => {

@@ -54,9 +54,10 @@ export default function Hero() {
       setTypingDone(true);
       return;
     }
+    let iv;
     const startDelay = setTimeout(() => {
       let i = 0;
-      const iv = setInterval(() => {
+      iv = setInterval(() => {
         i += 1;
         setTypedCount(i);
         if (i >= QUOTE_TOTAL_LEN) {
@@ -65,7 +66,10 @@ export default function Hero() {
         }
       }, 34);
     }, 900);
-    return () => clearTimeout(startDelay);
+    return () => {
+      clearTimeout(startDelay);
+      clearInterval(iv);
+    };
   }, [mounted]);
 
   useEffect(() => { 
@@ -92,7 +96,7 @@ export default function Hero() {
   // კომპონენტის თავში ან ცალკე utils ფაილში
 function getSlideSrcSet(src) {
   const base = src.replace(/\.webp$/, "").replace(/^\//, "");
-  return `/${base}-960.webp 480w, /${base}-960.webp 960w, /${base}-1440.webp 1440w, ${src} 1920w`;
+  return `/${base}-480.webp 480w, /${base}-960.webp 960w, /${base}-1440.webp 1440w, ${src} 1920w`;
 }
 
   const renderTypedQuote = () => {
@@ -128,9 +132,10 @@ function getSlideSrcSet(src) {
   >
     <img
       src={s.src}
-      alt="background images"
+      alt=""
       srcSet={getSlideSrcSet(s.src)}
-      sizes="(max-width: 1410px) 100vw, 1410px"      className="slide-img"
+      sizes="(max-width: 1410px) 100vw, 1410px"
+      className="slide-img"
       loading={i === 0 ? "eager" : "lazy"}
       fetchPriority={i === 0 ? "high" : "auto"}
       width={1920}

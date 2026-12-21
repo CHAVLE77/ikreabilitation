@@ -22,24 +22,18 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), deferCss()],
 
   server: {
-    allowedHosts: [
-      'locks-back-symantec-advocate.trycloudflare.com'
-    ]
+    allowedHosts: ['.trycloudflare.com'],
   },
 
- preview: {
-  allowedHosts: ['.trycloudflare.com']
-},
-
-server: {
-  allowedHosts: ['.trycloudflare.com']
-},
+  preview: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
 
   resolve: {
     alias: {
       react: path.resolve('./node_modules/react'),
       'react-dom': path.resolve('./node_modules/react-dom'),
-    }
+    },
   },
 
   build: {
@@ -47,18 +41,13 @@ server: {
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          if (
-            id.includes('node_modules/react') ||
-            id.includes('node_modules/react-dom')
-          ) {
+          if (/node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/.test(id)) {
             return 'vendor'
           }
-
-          if (id.includes('@supabase')) {
-            return 'supabase'
-          }
-        }
-      }
-    }
-  }
+          // supabase-ს ცალკე chunk-ად არ ვაჯგუფებთ: ის მხოლოდ dynamic import-ით
+          // (ფორმის გაგზავნისას / ადმინ გვერდზე) უნდა ჩაიტვირთოს.
+        },
+      },
+    },
+  },
 })
