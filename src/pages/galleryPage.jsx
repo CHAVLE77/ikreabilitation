@@ -5,7 +5,7 @@ const thumbUrl = (base, w) => `/gallery/${base}-${w}.webp`;
 const thumbSrcSet = (base) => `${thumbUrl(base, 400)} 400w, ${thumbUrl(base, 800)} 800w`;
 const CARD_SIZES = "(max-width: 540px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 320px";
 
-/* ─────────────────────── DATA (24 PHOTOS) ─────────────────────── */
+/* ─────────────────────── DATA (26 PHOTOS) ─────────────────────── */
 const PHOTOS = [
   {
     id: 1,
@@ -174,6 +174,20 @@ const PHOTOS = [
     thumb: "gal24",
     alt: "ბავშვების ღიმილი",
     cols: 2, rows: 2,
+  },
+  {
+    id: 25,
+    src: "/gal25.webp",
+    thumb: "gal25",
+    alt: "ბავშვი სავარჯიშო ბილიკზე, სენსორულ-მოტორული ოთახი",
+    cols: 1, rows: 2,
+  },
+  {
+    id: 26,
+    src: "/gal26.webp",
+    thumb: "gal26",
+    alt: "სტუმრების მიღება ცენტრში",
+    cols: 2, rows: 1,
   },
 ];
 
