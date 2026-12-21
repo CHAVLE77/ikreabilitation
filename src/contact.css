@@ -432,23 +432,23 @@ html, body { margin: 0; padding: 0; }
           border: 1px solid rgba(255,255,255,0.08);
           background: var(--navy-2);
         }
-        .bx-detail-preview img {
+        .bx-map {
+          position: absolute;
+          inset: 0;
           width: 100%;
           height: 100%;
-          min-height: 180px;
-          object-fit: cover;
+          border: 0;
           display: block;
+          visibility: hidden;
+          opacity: 0;
+          transition: opacity 0.3s ease;
         }
-        .bx-detail-preview-overlay {
-          position: absolute;
-          bottom: 0; left: 0; right: 0;
-          padding: 16px;
-          background: linear-gradient(to top, rgba(11,22,40,0.9) 0%, transparent 100%);
-          display: flex;
-          justify-content: flex-end;
-        }
+        .bx-map--active { visibility: visible; opacity: 1; }
 
         .bx-detail-link {
+          align-self: flex-end;
+          margin-top: 14px;
+          flex-shrink: 0;
           display: inline-flex;
           align-items: center;
           gap: 7px;
@@ -680,6 +680,9 @@ html, body { margin: 0; padding: 0; }
           .ct-grid { grid-template-columns: 1fr; }
           .ct-wrap { padding: 72px 20px 64px; }
           .bx-grid { grid-template-columns: 1fr; }
+          /* ერთ სვეტში ბლოკი შიგთავსს მიჰყვება, რუკას კი საკუთარი სიმაღლე აქვს */
+          .bx-detail { height: auto; }
+          .bx-detail-preview { flex: none; height: clamp(240px, 62vw, 380px); min-height: 0; }
         }
 
         /* ─── CONTACT SECTION RESPONSIVE (565px-ზე ქვემოთ) ─── */
@@ -835,8 +838,7 @@ html, body { margin: 0; padding: 0; }
           .bx-detail-eyebrow { font-size: 8.5px; padding: 4px 10px; margin-bottom: 12px; }
           .bx-detail-title { font-size: 15px; }
           .bx-detail-address { font-size: 11px; margin-bottom: 12px; }
-          .bx-detail-preview { min-height: 130px; }
-          .bx-detail-preview img { min-height: 130px; }
+          .bx-detail-link { align-self: stretch; justify-content: center; }
           .bx-detail-link { font-size: 10.5px; padding: 7px 12px; }
           
           .ct-right {
@@ -1017,8 +1019,7 @@ html, body { margin: 0; padding: 0; }
           .bx-root { padding: 8px 8px; }
           .bx-card { padding: 8px 9px; }
           .bx-detail { padding: 10px; }
-          .bx-detail-preview { min-height: 80px; }
-          .bx-detail-preview img { min-height: 80px; }
+
           
           .ct-form-card {
             padding: 10px 8px;

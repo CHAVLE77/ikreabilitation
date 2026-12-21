@@ -131,6 +131,13 @@ function ContactItem({ item, visible, delay }) {
    მარჯვნივ ჩნდება მისი დეტალები და ფოტო/რუკის ბმული. */
 function BranchExplorer({ branches, visible }) {
   const [selected, setSelected] = useState(branches[0]);
+  // ერთხელ ჩატვირთული რუკები მეხსიერებაში რჩება — ფილიალებს შორის
+  // გადართვისას iframe თავიდან აღარ იტვირთება
+  const [loadedMaps, setLoadedMaps] = useState(() => [branches[0].id]);
+  const selectBranch = (b) => {
+    setSelected(b);
+    setLoadedMaps((ids) => (ids.includes(b.id) ? ids : [...ids, b.id]));
+  };
 
   return (
     <div className={`bx-root ${visible ? "bx-root--in" : ""}`}>
@@ -149,7 +156,7 @@ function BranchExplorer({ branches, visible }) {
               <button
                 key={b.id}
                 type="button"
-                onClick={() => setSelected(b)}
+                onClick={() => selectBranch(b)}
                 className={`bx-card ${isActive ? "bx-card--active" : ""}`}
               >
                 <div className="bx-card-top">
@@ -196,22 +203,28 @@ function BranchExplorer({ branches, visible }) {
           <h3 className="bx-detail-title">{selected.name} — {selected.city}</h3>
           <p className="bx-detail-address">{selected.address}</p>
  
-          <div className="bx-detail-preview"> 
-  <iframe
-    src={selected.mapEmbed}
-    loading="lazy"
-    title={`${selected.name} — რუკა`}
-    style={{ width: "100%", height: "100%", border: 0 }}
-  />
-  <div className="bx-detail-preview-overlay">
-    <a href={selected.mapLink} target="_blank" rel="noopener noreferrer" className="bx-detail-link">
-      Google Maps-ზე გახსნა
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-        <path d="M5 12h14M12 5l7 7-7 7"/>
-      </svg>
-    </a>
-  </div>
-</div>
+          <div className="bx-detail-preview">
+            {branches
+              .filter((b) => loadedMaps.includes(b.id))
+              .map((b) => (
+                <iframe
+                  key={b.id}
+                  src={b.mapEmbed}
+                  loading="lazy"
+                  title={`${b.name} — რუკა`}
+                  className={"bx-map" + (b.id === selected.id ? " bx-map--active" : "")}
+                  aria-hidden={b.id !== selected.id}
+                  tabIndex={b.id === selected.id ? 0 : -1}
+                />
+              ))}
+          </div>
+
+          <a href={selected.mapLink} target="_blank" rel="noopener noreferrer" className="bx-detail-link">
+            Google Maps-ზე გახსნა
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
