@@ -310,6 +310,17 @@ function LightboxFull({ photos, currentIndex, onClose, onNext, onPrev, onThumb }
   );
 }
 
+/* დაბალი გარჩევადობის ფოტო (206px): არ იჭიმება — ჩანს საკუთარ ზომაზე,
+   უკან კი იმავე ფოტოს ბუნდოვანი ფონი ავსებს ბარათს */
+function SmallPhoto({ photo }) {
+  return (
+    <div className="gp-card-img-wrap gp-small-wrap">
+      <img src={thumbUrl(photo.thumb, 160)} alt="" aria-hidden="true" className="gp-small-bg" loading="lazy" decoding="async" />
+      <img src={photo.src} alt={photo.alt} className="gp-small-img" width={206} height={206} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
 /* ─────────────── Grid Card ─────────────── */
 function GridCard({ photo, index, visible, onClick }) {
   return (
@@ -319,9 +330,11 @@ function GridCard({ photo, index, visible, onClick }) {
       onClick={onClick}
     >
       <div className="gp-card-inner">
+        {photo.small ? <SmallPhoto photo={photo} /> : (
         <div className="gp-card-img-wrap">
           <img src={thumbUrl(photo.thumb, 400)} srcSet={thumbSrcSet(photo.thumb)} sizes={photo.cols === 2 ? "(max-width: 540px) 100vw, 50vw" : CARD_SIZES} alt={photo.alt} className="gp-card-img" loading={index < 8 ? "eager" : "lazy"} decoding="async" />
         </div>
+        )}
         <div className="gp-card-overlay">
           <div className="gp-card-zoom">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -342,9 +355,11 @@ function MasonryCard({ photo, index, visible, onClick }) {
   return (
     <div className={`gp-card gp-card--masonry ${visible ? "gp-card--in" : ""}`} style={{ transitionDelay: `${index * 0.035}s` }} onClick={onClick}>
       <div className="gp-card-inner" style={{ borderRadius: 20 }}>
+        {photo.small ? <SmallPhoto photo={photo} /> : (
         <div className="gp-card-img-wrap" style={{ height: "auto" }}>
           <img src={thumbUrl(photo.thumb, 400)} srcSet={thumbSrcSet(photo.thumb)} sizes={CARD_SIZES} alt={photo.alt} className="gp-card-img" style={{ height: "auto", minHeight: 180 }} loading={index < 8 ? "eager" : "lazy"} decoding="async" />
         </div>
+        )}
         <div className="gp-card-overlay">
           <div className="gp-card-zoom">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -485,7 +500,11 @@ export default function GalleryPage() {
         .lb-img-wrap { position: relative; border-radius: 20px; overflow: hidden; background: var(--navy-card); }
         .lb-img { width: 100%; max-height: 80vh; object-fit: contain; display: block; border-radius: 20px; }
         /* დაბალი გარჩევადობის ფოტოები ზედმეტად არ დიდდება, რომ არ გაბუნდოვანდეს */
-        .lb-img--small { width: min(100%, 480px); margin: 0 auto; }
+        .lb-img--small { width: min(100%, 260px); margin: 0 auto; }
+        .gp-small-wrap { position: relative; display: flex; align-items: center; justify-content: center; min-height: 240px; background: #0b1530; }
+        .gp-small-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(16px) brightness(0.5) saturate(1.1); transform: scale(1.2); }
+        .gp-small-img { position: relative; width: 206px; max-width: 82%; height: auto; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.12); transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+        .gp-card:hover .gp-small-img { transform: scale(1.04); }
         .lb-img-shine { position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%); pointer-events: none; }
         .lb-strip { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; padding: 10px 16px; background: rgba(6,12,24,0.85); border: 1px solid var(--w08); border-radius: 18px; backdrop-filter: blur(12px); z-index: 10001; max-width: 90vw; overflow-x: auto; scrollbar-width: none; }
         .lb-strip::-webkit-scrollbar { display: none; }
