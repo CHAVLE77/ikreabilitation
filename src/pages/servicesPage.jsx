@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SERVICES } from "../../data/services";
-import { STATS } from "../../data/services";
 import { FUNDING_PROGRAMS } from "../../data/services";
 import { INDIVIDUAL_PROGRAM } from "../../data/services";
 // ── Data ────────────────────────────────────────────────────────────────────
@@ -627,49 +626,6 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
   );
 }
 
-// ── Stat Counter ─────────────────────────────────────────────────────────────
-function StatCounter({ value, label, delay }) {
-  const ref = useRef(null);
-  const visible = useInView(ref, 0.3);
-  return (
-    <div
-      ref={ref}
-      className={`stat-item ${visible ? "stat-in" : ""}`}
-      style={{ transitionDelay: `${delay}s` }}
-    >
-      <div className="stat-value">{value}</div>
-      <div className="stat-label">{label}</div>
-      <style>{`
-        .stat-item {
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease, transform 0.6s ease;
-          text-align: center;
-        }
-        .stat-item.stat-in {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        .stat-value {
-          font-size: clamp(2rem, 4vw, 2.8rem);
-          font-weight: 900;
-          color: #fbbf24;
-          letter-spacing: -0.03em;
-          line-height: 1;
-        }
-        .stat-label {
-          font-size: 0.78rem;
-          color: rgba(255, 255, 255, 0.6);
-          font-weight: 600;
-          margin-top: 6px;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-        }
-      `}</style>
-    </div>
-  );
-}
-
 // ── Funding Program Card ──────────────────────────────────────────────────
 function FundingCard({ program, idx }) {
   const ref = useRef(null);
@@ -1004,12 +960,6 @@ export default function ServicesPage() {
             გამოცდილი სპეციალისტების მრავალპროფილური გუნდი — ერთი ადგილი,
             სადაც ბავშვი და ოჯახი იღებს ყველა საჭირო დახმარებას.
           </p>
-
-          <div className={`stats-row ${headerVisible ? "stats-in" : ""}`}>
-            {STATS.map((s, i) => (
-              <StatCounter key={i} value={s.value} label={s.label} delay={0.5 + i * 0.1} />
-            ))}
-          </div>
         </div>
 
         <div className="scroll-hint">
