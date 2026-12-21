@@ -107,7 +107,7 @@ function App() {
   useEffect(() => {
     document.title = PAGE_TITLES[pathname] || PAGE_TITLES["/"];
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = "https://ikrehabilitation.netlify.app" + pathname;
+    if (canonical) canonical.href = "https://ikrehabilitation.irmakhvichia.workers.dev" + pathname;
   }, [pathname]);
 
   return (

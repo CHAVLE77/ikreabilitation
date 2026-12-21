@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 function deferCss() {
   return {
     name: 'defer-css',
@@ -13,13 +15,13 @@ function deferCss() {
         (_match, before, href, after) =>
           `<link rel="preload" as="style"${before}href="${href}"${after} onload="this.onload=null;this.rel='stylesheet'">` +
           `<noscript><link rel="stylesheet" href="${href}"></noscript>`
-      )
+      );
     },
-  }
+  };
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), deferCss()],
+  plugins: [react(), tailwindcss(), deferCss(), cloudflare()],
 
   server: {
     allowedHosts: ['.trycloudflare.com'],
