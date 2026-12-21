@@ -210,10 +210,10 @@ export default function App() {
   ]
 
   const stats = [
-    { num: "12+", label: "წლიანი გამოცდილება" },
-    { num: "5000+", label: "გამოჯანმრთელებული პაციენტი" }, 
-    { num: "25+", label: "ექსპერტი სპეციალისტი" },
-    { num: "98%", label: "კმაყოფილების მაჩვენებელი" }
+    { num: "5+", label: "წელი პაციენტების გვერდით" },
+    { num: "500+", label: "კმაყოფილი მომხმარებელი" },
+    { num: "25+", label: "სერტიფიცირებული სპეციალისტი" },
+    { num: "3", label: "ფილიალი — ბათუმი, ქედა, ხულო" }
   ]
 
   const team = [
@@ -275,7 +275,7 @@ export default function App() {
               </button>
             </div>
             <div className="hero-trust">
-              {["ISO სერტიფიკატი", "12+ წელი", "5000+ პაციენტი"].map(t => (
+              {["2021 წლიდან", "500+ კმაყოფილი მომხმარებელი", "3 ფილიალი"].map(t => (
                 <span key={t} className="trust-badge"><CheckCircle2 size={13} />{t}</span>
               ))}
             </div>
@@ -302,7 +302,7 @@ export default function App() {
                 {[
                   { year: "2021", text: "ცენტრის დაარსება" },
                   { year: "2022", text: "ქედის ფილიალის გახსნა" },
-                  { year: "2024", text: "5000+ კმაყოფილი მომხმარებელი" },
+                  { year: "2024", text: "500+ კმაყოფილი მომხმარებელი" },
                   { year: "2026", text: "ხულოს ფილიალის გახსნა" }
                 ].map((m, i) => (
                   <div key={m.year} className="milestone" style={{ "--d": `${i * 80}ms` }}>
@@ -438,7 +438,7 @@ export default function App() {
               <div className="stats-left">
                 <span className="eyebrow eyebrow-light"><span className="eyebrow-bar eyebrow-bar-gold" />ჩვენი შედეგები</span>
                 <h2 className="h2 h2-light">რიცხვები, <span className="gold">რომლებიც</span> საუბრობენ</h2>
-                <p className="body body-light">12 წლის განმავლობაში ჩვენ ათასობით ადამიანს დავეხმარეთ სრულ გამოჯანმრთელებაში.</p>
+                <p className="body body-light">2021 წლიდან ასობით ბავშვსა და ოჯახს დავეხმარეთ — დღეს უკვე სამ ფილიალში, 25-ზე მეტი სპეციალისტის გუნდით.</p>
               </div>
               <div className="stats-right">
                 {stats.map((s, i) => (
