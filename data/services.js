@@ -10,7 +10,7 @@ export const SERVICES = [
     steps: ["კონსულტაცია", "კვლევა", "შეფასება", "რეკომენდაცია"],
     accent: "#60A5FA",
     glow: "rgba(96,165,250,0.18)",
-    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800",
+    image: "https://images.pexels.com/photos/39296707/pexels-photo-39296707.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "medical",
   },
   {
@@ -24,7 +24,7 @@ export const SERVICES = [
     steps: ["მომზადება", "მონიტორინგი", "ანალიზი", "დასკვნა"],
     accent: "#818CF8",
     glow: "rgba(129,140,248,0.18)",
-    image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800",
+    image: "https://images.pexels.com/photos/19034027/pexels-photo-19034027.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "medical",
   },
   {
@@ -38,7 +38,7 @@ export const SERVICES = [
     steps: ["შეფასება", "დიაგნოსტიკა", "გეგმა", "მონიტორინგი"],
     accent: "#F87171",
     glow: "rgba(248,113,113,0.18)",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800",
+    image: "https://images.pexels.com/photos/5998457/pexels-photo-5998457.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "diagnostic",
   },
   {
@@ -52,7 +52,7 @@ export const SERVICES = [
     steps: ["კვლევა", "ანალიზი", "შეფასება", "მართვა"],
     accent: "#34D399",
     glow: "rgba(52,211,153,0.18)",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800",
+    image: "https://images.pexels.com/photos/9574401/pexels-photo-9574401.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "medical",
   },
   {
@@ -66,7 +66,7 @@ export const SERVICES = [
     steps: ["შეფასება", "გეგმა", "თერაპია", "კონტროლი"],
     accent: "#FBBF24",
     glow: "rgba(251,191,36,0.18)",
-    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800",
+    image: "https://images.pexels.com/photos/8653944/pexels-photo-8653944.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "development",
   },
   {
@@ -80,7 +80,7 @@ export const SERVICES = [
     steps: ["დიაგნოსტიკა", "მკურნალობა", "დაკვირვება", "კონტროლი"],
     accent: "#A78BFA",
     glow: "rgba(167,139,250,0.18)",
-    image: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=800",
+    image: "https://images.pexels.com/photos/4226123/pexels-photo-4226123.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "medical",
   },
   {
@@ -94,7 +94,7 @@ export const SERVICES = [
     steps: ["მომზადება", "კვლევა", "ანალიზი", "რეკომენდაცია"],
     accent: "#2DD4BF",
     glow: "rgba(45,212,191,0.18)",
-    image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=800",
+    image: "https://images.pexels.com/photos/4815363/pexels-photo-4815363.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "medical",
   },
   {
@@ -108,7 +108,7 @@ export const SERVICES = [
     steps: ["კონსულტაცია", "კვლევა", "მკურნალობა", "მონიტორინგი"],
     accent: "#FB923C",
     glow: "rgba(251,146,60,0.18)",
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800",
+    image: "https://images.pexels.com/photos/39192390/pexels-photo-39192390.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "medical",
   },
   {
@@ -122,7 +122,7 @@ export const SERVICES = [
     steps: ["ტესტირება", "შეფასება", "დასკვნა", "რეკომენდაცია"],
     accent: "#6366F1",
     glow: "rgba(99,102,241,0.18)",
-    image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=800",
+    image: "https://images.pexels.com/photos/8654102/pexels-photo-8654102.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "diagnostic",
   },
   {
@@ -136,7 +136,7 @@ export const SERVICES = [
     steps: ["შეფასება", "პროგრამა", "ვარჯიში", "შედეგი"],
     accent: "#F472B6",
     glow: "rgba(244,114,182,0.18)",
-    image: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800",
+    image: "https://images.pexels.com/photos/20860622/pexels-photo-20860622.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop",
     category: "therapy",
   },
 ];

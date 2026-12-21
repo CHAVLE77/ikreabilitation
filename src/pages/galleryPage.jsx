@@ -1,172 +1,177 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
+// გალერეის მსუბუქი ვერსიები: node build-gallery-images.cjs → public/gallery/galN-{160,400,800}.webp
+const thumbUrl = (base, w) => `/gallery/${base}-${w}.webp`;
+const thumbSrcSet = (base) => `${thumbUrl(base, 400)} 400w, ${thumbUrl(base, 800)} 800w`;
+const CARD_SIZES = "(max-width: 540px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 320px";
+
 /* ─────────────────────── DATA (24 PHOTOS) ─────────────────────── */
 const PHOTOS = [
   {
     id: 1,
-    src: "gal2.webp",
-    thumb: "gal2.webp",
+    src: "/gal2.webp",
+    thumb: "gal2",
     alt: "სპეციალისტი ბავშვთან მუშაობის დროს",
     cols: 2, rows: 2,
   },
   {
     id: 2,
-    src: "gal7.webp",
-    thumb: "gal7.webp",
+    src: "/gal7.webp",
+    thumb: "gal7",
     alt: "ბავშვები სახელოსნოში",
     cols: 1, rows: 1,
   },
   {
     id: 3,
-    src: "gal16.webp",
-    thumb: "gal16.webp",
+    src: "/gal16.webp",
+    thumb: "gal16",
     alt: "თერაპიული სივრცე",
     cols: 1, rows: 1,
   },
   {
     id: 4,
-    src: "gal17.webp",
-    thumb: "gal17.webp",
+    src: "/gal17.webp",
+    thumb: "gal17",
     alt: "ოკუპაციური თერაპია",
     cols: 2, rows: 1,
   },
   {
     id: 5,
-    src: "gal18.webp",
-    thumb: "gal18.webp",
+    src: "/gal18.webp",
+    thumb: "gal18",
     alt: "ბავშვის პირველი ნაბიჯები",
     cols: 1, rows: 1,
   },
   {
     id: 6,
-    src: "gal19.webp",
-    thumb: "gal19.webp",
+    src: "/gal19.webp",
+    thumb: "gal19",
     alt: "ჩვენი სპეციალისტები",
     cols: 1, rows: 2,
   },
   {
     id: 7,
-    src: "gal4.webp",
-    thumb: "gal4.webp",
+    src: "/gal4.webp",
+    thumb: "gal4",
     alt: "ბავშვი თამაშის დროს",
     cols: 1, rows: 1,
   },
   {
     id: 8,
-    src: "gal1.webp",
-    thumb: "gal1.webp",
+    src: "/gal1.webp",
+    thumb: "gal1",
     alt: "ფიზიკური თერაპია",
     cols: 2, rows: 1, 
   },
   {
     id: 9,
-    src: "gal9.webp",
-    thumb: "gal9.webp",
+    src: "/gal9.webp",
+    thumb: "gal9",
     alt: "სიხარულის მომენტი",
     cols: 1, rows: 1,
   },
   {
     id: 10,
-    src: "gal5.webp",
-    thumb: "gal5.webp",
+    src: "/gal5.webp",
+    thumb: "gal5",
     alt: "ლოდინის ზონა",
     cols: 1, rows: 1,
   },
   {
     id: 11,
-    src: "gal10.webp",
-    thumb: "gal10.webp",
+    src: "/gal10.webp",
+    thumb: "gal10",
     alt: "სპეციალისტი",
     cols: 1, rows: 1,
   },
   {
     id: 12,
-    src: "gal20.webp",
-    thumb: "gal20.webp",
+    src: "/gal20.webp",
+    thumb: "gal20",
     alt: "ჯგუფური სესია",
     cols: 2, rows: 1,
   },
   {
     id: 13,
-    src: "gal12.webp",
-    thumb: "gal12.webp",
+    src: "/gal12.webp",
+    thumb: "gal12",
     alt: "ბავშვი ხატავს",
     cols: 1, rows: 1,
   },
   {
     id: 14,
-    src: "gal11.webp",
-    thumb: "gal11.webp",
+    src: "/gal11.webp",
+    thumb: "gal11",
     alt: "მშობელი და ბავშვი",
     cols: 1, rows: 1,
   },
   {
     id: 15,
-    src: "gal14.webp",
-    thumb: "gal14.webp",
+    src: "/gal14.webp",
+    thumb: "gal14",
     alt: "სენსორული ოთახი",
     cols: 2, rows: 1,
   },
   {
     id: 16,
-    src: "gal15.webp",
-    thumb: "gal15.webp",
+    src: "/gal15.webp",
+    thumb: "gal15",
     alt: "წარმატების მომენტი",
     cols: 1, rows: 2,
   },
   {
     id: 17,
-    src: "gal21.webp",
-    thumb: "gal21.webp",
+    src: "/gal21.webp",
+    thumb: "gal21",
     alt: "ლოგოპედიური სესია",
     cols: 1, rows: 1,
   },
   {
     id: 18,
-    src: "gal8.webp",
-    thumb: "gal8.webp",
+    src: "/gal8.webp",
+    thumb: "gal8",
     alt: "ბავშვები თამაშობენ",
     cols: 2, rows: 1,
   },
   {
     id: 19,
-    src: "gal3.webp",
-    thumb: "gal3.webp",
+    src: "/gal3.webp",
+    thumb: "gal3",
     alt: "მუსიკალური თერაპია",
     cols: 1, rows: 1,
   },
   {
     id: 20,
-    src: "gal6.webp",
-    thumb: "gal6.webp",
+    src: "/gal6.webp",
+    thumb: "gal6",
     alt: "ბავშვი ქვიშის თერაპიაში",
     cols: 1, rows: 1,
   },
   {
     id: 21,
-    src: "gal13.webp",
-    thumb: "gal13.webp",
+    src: "/gal13.webp",
+    thumb: "gal13",
     alt: "თერაპიული ცხოველები",
     cols: 2, rows: 1,
   },
   {
     id: 22,
-    src: "gal22.webp",
-    thumb: "gal22.webp",
+    src: "/gal22.webp",
+    thumb: "gal22",
     alt: "ინკლუზიური განათლება",
     cols: 1, rows: 1,
   },
   {
     id: 23,
-    src: "gal23.webp",
-    thumb: "gal23.webp",
+    src: "/gal23.webp",
+    thumb: "gal23",
     alt: "აღმზრდელი და ბავშვი",
     cols: 1, rows: 1,
   },
   {
     id: 24,
-    src: "gal24.webp",
-    thumb: "gal24.webp",
+    src: "/gal24.webp",
+    thumb: "gal24",
     alt: "ბავშვების ღიმილი",
     cols: 2, rows: 2,
   },
@@ -175,6 +180,15 @@ const PHOTOS = [
 /* ─────────────────── Lightbox ─────────────────── */
 function LightboxFull({ photos, currentIndex, onClose, onNext, onPrev, onThumb }) {
   const photo = photos[currentIndex];
+
+  // შემდეგი და წინა ფოტო წინასწარ იტვირთება — გადართვისას მყისიერად ჩანს
+  useEffect(() => {
+    const n = photos.length;
+    [currentIndex + 1, currentIndex - 1].forEach((i) => {
+      const img = new Image();
+      img.src = photos[(i + n) % n].src;
+    });
+  }, [currentIndex, photos]);
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -219,7 +233,7 @@ function LightboxFull({ photos, currentIndex, onClose, onNext, onPrev, onThumb }
       <div className="lb-strip" onClick={(e) => e.stopPropagation()}>
         {photos.map((p, i) => (
           <button key={p.id} className={`lb-thumb ${i === currentIndex ? "lb-thumb--active" : ""}`} onClick={() => onThumb(i)}>
-            <img src={p.thumb} alt={p.alt} />
+            <img src={thumbUrl(p.thumb, 160)} alt={p.alt} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -237,7 +251,7 @@ function GridCard({ photo, index, visible, onClick }) {
     >
       <div className="gp-card-inner">
         <div className="gp-card-img-wrap">
-          <img src={photo.thumb} alt={photo.alt} className="gp-card-img" loading="lazy" />
+          <img src={thumbUrl(photo.thumb, 400)} srcSet={thumbSrcSet(photo.thumb)} sizes={photo.cols === 2 ? "(max-width: 540px) 100vw, 50vw" : CARD_SIZES} alt={photo.alt} className="gp-card-img" loading={index < 8 ? "eager" : "lazy"} decoding="async" />
         </div>
         <div className="gp-card-overlay">
           <div className="gp-card-zoom">
@@ -260,7 +274,7 @@ function MasonryCard({ photo, index, visible, onClick }) {
     <div className={`gp-card gp-card--masonry ${visible ? "gp-card--in" : ""}`} style={{ transitionDelay: `${index * 0.035}s` }} onClick={onClick}>
       <div className="gp-card-inner" style={{ borderRadius: 20 }}>
         <div className="gp-card-img-wrap" style={{ height: "auto" }}>
-          <img src={photo.thumb} alt={photo.alt} className="gp-card-img" style={{ height: "auto", minHeight: 180 }} loading="lazy" />
+          <img src={thumbUrl(photo.thumb, 400)} srcSet={thumbSrcSet(photo.thumb)} sizes={CARD_SIZES} alt={photo.alt} className="gp-card-img" style={{ height: "auto", minHeight: 180 }} loading={index < 8 ? "eager" : "lazy"} decoding="async" />
         </div>
         <div className="gp-card-overlay">
           <div className="gp-card-zoom">

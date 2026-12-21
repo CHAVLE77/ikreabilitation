@@ -1236,13 +1236,18 @@ export default function App() {
         }
 
         @media (max-width: 768px) {
-          .tp-stats-wrap { flex-wrap: wrap; gap: 0.6rem !important; padding: 0.8rem 1rem !important; }
-          .tp-stat-div { display: none; }
           .tp-filters-wrap { justify-content: flex-start !important; overflow-x: auto; padding-bottom: 4px; }
           .cta-inner-wrap { flex-direction: column !important; align-items: flex-start !important; }
           .cta-main-btn { width: 100%; justify-content: center; }
           .visiting-header { flex-direction: column !important; align-items: flex-start !important; gap: 0.8rem !important; }
         }
+
+        /* "მულტიდისციპლინარული" ერთი გრძელი სიტყვაა — ვიწრო ეკრანზე ზომა
+           ეკრანის სიგანეს მიჰყვება, რომ ერთ ხაზზე ჩაეტიოს და არ გადავიდეს */
+        @media (max-width: 640px) {
+          .tp-h1 { font-size: clamp(1rem, 5.8vw, 2.1rem) !important; letter-spacing: -0.02em !important; }
+        }
+        .tp-h1 > span { max-width: 100%; overflow-wrap: anywhere; }
 
         @media (prefers-reduced-motion: reduce) {
           .tp-anim { opacity:1 !important; transform:none !important; transition:none !important; }
@@ -1299,7 +1304,7 @@ export default function App() {
             ჩვენი სპეციალისტები
           </div>
 
-          <h1 className={`tp-anim ${mounted ? "vis" : ""}`} style={{
+          <h1 className={`tp-anim tp-h1 ${mounted ? "vis" : ""}`} style={{
             transitionDelay: "0.2s",
             fontSize: "clamp(2.1rem, 5vw, 3.7rem)",
             fontWeight: 900,
@@ -1363,32 +1368,6 @@ export default function App() {
           }}>
             გამოცდილი, სერტიფიცირებული და გულწრფელი — ჩვენი სპეციალისტები ყოველ ბავშვს პირადად იცნობენ.
           </p>
-
-          <div className={`tp-anim tp-stats-wrap ${mounted ? "vis" : ""}`} style={{
-            transitionDelay: "0.44s",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "1.4rem",
-            background: "rgba(255,255,255,0.04)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            padding: "0.85rem 2rem",
-            borderRadius: 16,
-            marginBottom: "1.6rem",
-            backdropFilter: "blur(10px)"
-          }}>
-            {[
-              { v:"50+", l:"სპეციალისტი" },
-              { v:"15,000+", l:"მომხმარებელი" },
-              { v:"16,000+", l:"სეანსი" },
-              { v:"100%", l:"სერტიფ." },
-            ].map((s, i) => (
-              <div key={i} style={{ display:"flex", flexDirection:"column", alignItems:"center" }}>
-                <span style={{ fontSize:"1.2rem", fontWeight:900, color:"#FBBF24", lineHeight:1 }}>{s.v}</span>
-                <span style={{ fontSize:"0.58rem", fontWeight:700, color:"rgba(255,255,255,0.38)", textTransform:"uppercase", letterSpacing:"0.08em", marginTop:2 }}>{s.l}</span>
-                {i < 3 && <div className="tp-stat-div" style={{ display:"none" }} />}
-              </div>
-            ))}
-          </div>
 
           <div className={`tp-anim tp-filters-wrap ${mounted ? "vis" : ""}`} style={{
             transitionDelay: "0.54s",
