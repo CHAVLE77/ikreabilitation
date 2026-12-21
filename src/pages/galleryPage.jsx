@@ -5,7 +5,7 @@ const thumbUrl = (base, w) => `/gallery/${base}-${w}.webp`;
 const thumbSrcSet = (base) => `${thumbUrl(base, 400)} 400w, ${thumbUrl(base, 800)} 800w`;
 const CARD_SIZES = "(max-width: 540px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 320px";
 
-/* ─────────────────────── DATA (33 PHOTOS) ─────────────────────── */
+/* ─────────────────────── DATA (42 PHOTOS: მაღალი ხარისხის ფოტოები ზემოთ, დაბალი გარჩევადობის — ბოლოში) ─────────────────────── */
 const PHOTOS = [
   {
     id: 1,
@@ -188,19 +188,60 @@ const PHOTOS = [
     thumb: "gal26",
     alt: "სტუმრების მიღება ცენტრში",
     cols: 2, rows: 1,
-  },  {
-    id: 27,
-    src: "/gal27.webp",
-    thumb: "gal27",
-    alt: "ბავშვები და გუნდი ღონისძიებაზე",
+  },
+  {
+    id: 35,
+    src: "/gal35.webp",
+    thumb: "gal35",
+    alt: "სტუმრები გახსნის ცერემონიაზე",
     cols: 1, rows: 1,
     small: true,
   },
   {
-    id: 28,
-    src: "/gal28.webp",
-    thumb: "gal28",
-    alt: "ოფიციალური ვიზიტი ცენტრში",
+    id: 39,
+    src: "/gal39.webp",
+    thumb: "gal39",
+    alt: "ლენტის გადაჭრა ცენტრის გახსნაზე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 31,
+    src: "/gal31.webp",
+    thumb: "gal31",
+    alt: "სპეციალისტი და პატარა პაციენტი",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 38,
+    src: "/gal38.webp",
+    thumb: "gal38",
+    alt: "გუნდი და სტუმრები ცენტრის შენობასთან",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 37,
+    src: "/gal37.webp",
+    thumb: "gal37",
+    alt: "ოფიციალური პირები და ბავშვები გახსნაზე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 36,
+    src: "/gal36.webp",
+    thumb: "gal36",
+    alt: "ჯგუფური ფოტო ცენტრის გახსნაზე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 41,
+    src: "/gal41.webp",
+    thumb: "gal41",
+    alt: "სტუმრები და ბავშვი გახსნის დღეს",
     cols: 1, rows: 1,
     small: true,
   },
@@ -213,18 +254,26 @@ const PHOTOS = [
     small: true,
   },
   {
-    id: 30,
-    src: "/gal30.webp",
-    thumb: "gal30",
-    alt: "აუტიზმის ცნობიერების დღე",
+    id: 28,
+    src: "/gal28.webp",
+    thumb: "gal28",
+    alt: "ოფიციალური ვიზიტი ცენტრში",
     cols: 1, rows: 1,
     small: true,
   },
   {
-    id: 31,
-    src: "/gal31.webp",
-    thumb: "gal31",
-    alt: "სპეციალისტი და პატარა პაციენტი",
+    id: 40,
+    src: "/gal40.webp",
+    thumb: "gal40",
+    alt: "სტუმარი ცენტრის ბანერთან",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 34,
+    src: "/gal34.webp",
+    thumb: "gal34",
+    alt: "ცენტრის გახსნის ცერემონია",
     cols: 1, rows: 1,
     small: true,
   },
@@ -241,6 +290,30 @@ const PHOTOS = [
     src: "/gal33.webp",
     thumb: "gal33",
     alt: "ზეიმი ცენტრში — ტორტის ჭრა",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 27,
+    src: "/gal27.webp",
+    thumb: "gal27",
+    alt: "ბავშვები და გუნდი ღონისძიებაზე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 30,
+    src: "/gal30.webp",
+    thumb: "gal30",
+    alt: "აუტიზმის ცნობიერების დღე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 42,
+    src: "/gal42.webp",
+    thumb: "gal42",
+    alt: "სავარჯიშო ოთახი",
     cols: 1, rows: 1,
     small: true,
   },
@@ -547,9 +620,15 @@ export default function GalleryPage() {
               {PHOTOS.map((photo, i) => <GridCard key={photo.id} photo={photo} index={i} visible={visible} onClick={() => openLightbox(i)} />)}
             </div>
           ) : (
-            <div className="gp-grid--masonry">
-              {PHOTOS.map((photo, i) => <MasonryCard key={photo.id} photo={photo} index={i} visible={visible} onClick={() => openLightbox(i)} />)}
-            </div>
+            <>
+              {/* მოზაიკა სვეტებად ივსება, ამიტომ დაბალი ხარისხის ფოტოები ცალკე ბლოკად ბოლოშია */}
+              <div className="gp-grid--masonry">
+                {PHOTOS.map((photo, i) => !photo.small && <MasonryCard key={photo.id} photo={photo} index={i} visible={visible} onClick={() => openLightbox(i)} />)}
+              </div>
+              <div className="gp-grid--masonry">
+                {PHOTOS.map((photo, i) => photo.small && <MasonryCard key={photo.id} photo={photo} index={i} visible={visible} onClick={() => openLightbox(i)} />)}
+              </div>
+            </>
           )}
         </div>
 
