@@ -62,7 +62,7 @@ export default function About() {
               alt="თერაპევტთა გუნდი"
               className="img-main"
               src="/bg2.webp"
-              srcSet="/bg2-960.webp 960w, /bg2-1440.webp 1440w, /bg2.webp 1920w"
+              srcSet="/bg2-960.webp 960w, /bg2.webp 1440w"
               sizes="(max-width: 768px) 100vw, 1115px"
               width="1115"
               height="744"

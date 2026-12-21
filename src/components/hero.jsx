@@ -1,10 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import { Heart, Award, ArrowRight, ChevronDown, Sparkles, Quote } from "lucide-react";
+// ფაილები: node build-hero-images.cjs (src/assets/hero-masters → public)
+// w — ორიგინალის სიგანე, p — ვერტიკალური (ტელეფონის) ვერსიების სიგანეები
 const SLIDES = [
-  { src: "/bg1.webp", alt: "კლინიკის გუნდი" },
-  { src: "/bg2.webp", alt: "კლინიკის გუნდი" },
-  { src: "/bg3.webp", alt: "კლინიკის გუნდი" },
+  { base: "bg1", w: 1920, h: 1281, p: [640, 960] },
+  { base: "bg2", w: 1440, h: 961, p: [640, 721] },
+  { base: "bg3", w: 1920, h: 1336, p: [640, 960] },
 ];
+
+// სურათი ეკრანს ავსებს (object-fit: cover), ამიტომ საჭირო სიგანე
+// ეკრანის სიგანესა და სიმაღლეზეა დამოკიდებული
+const PORTRAIT_MEDIA = "(max-aspect-ratio: 4/5)";
+const LANDSCAPE_SIZES = "max(100vw, 150vh)";
+const PORTRAIT_SIZES = "max(100vw, 75vh)";
+
+function landscapeSrcSet({ base, w }) {
+  const widths = [960, 1440].filter((x) => x < w);
+  return [...widths.map((x) => `/${base}-${x}.webp ${x}w`), `/${base}.webp ${w}w`].join(", ");
+}
+function portraitSrcSet({ base, p }) {
+  return p.map((x) => `/${base}-p${x}.webp ${x}w`).join(", ");
+}
 
 const INTERVAL = 6000;
 
@@ -93,12 +109,6 @@ export default function Hero() {
     });
   };
  
-  // კომპონენტის თავში ან ცალკე utils ფაილში
-function getSlideSrcSet(src) {
-  const base = src.replace(/\.webp$/, "").replace(/^\//, "");
-  return `/${base}-480.webp 480w, /${base}-960.webp 960w, /${base}-1440.webp 1440w, ${src} 1920w`;
-}
-
   const renderTypedQuote = () => {
     let remaining = typedCount;
     return QUOTE_TOKENS.map((tok, idx) => {
@@ -121,28 +131,37 @@ function getSlideSrcSet(src) {
       {/* ─── SLIDESHOW ─── */}
       <div className="slides-bg">
         {SLIDES.map((s, i) => (
-  <div
-    key={s.src}
-    className={
-      "slide" +
-      (i === current ? " slide--active" : "") +
-      (i === prev ? " slide--prev" : "")
-    }
-    aria-hidden={i !== current}
-  >
-    <img
-      src={s.src}
-      alt=""
-      srcSet={getSlideSrcSet(s.src)}
-      sizes="(max-width: 1410px) 100vw, 1410px"
-      className="slide-img"
-      loading={i === 0 ? "eager" : "lazy"}
-      fetchPriority={i === 0 ? "high" : "auto"}
-      width={1920}
-      height={1280}
-    />
-  </div>
-))}
+          <div
+            key={s.base}
+            className={
+              "slide" +
+              (i === current ? " slide--active" : "") +
+              (i === prev ? " slide--prev" : "")
+            }
+            aria-hidden={i !== current}
+          >
+            <picture>
+              <source
+                media={PORTRAIT_MEDIA}
+                type="image/webp"
+                srcSet={portraitSrcSet(s)}
+                sizes={PORTRAIT_SIZES}
+              />
+              <img
+                src={`/${s.base}.webp`}
+                srcSet={landscapeSrcSet(s)}
+                sizes={LANDSCAPE_SIZES}
+                alt=""
+                className="slide-img"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                decoding={i === 0 ? "sync" : "async"}
+                width={s.w}
+                height={s.h}
+              />
+            </picture>
+          </div>
+        ))}
         <div className="slide-overlay" />
         <div className="slide-vignette" />
         <div className="slide-grain" />
