@@ -5,7 +5,7 @@ const thumbUrl = (base, w) => `/gallery/${base}-${w}.webp`;
 const thumbSrcSet = (base) => `${thumbUrl(base, 400)} 400w, ${thumbUrl(base, 800)} 800w`;
 const CARD_SIZES = "(max-width: 540px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 320px";
 
-/* ─────────────────────── DATA (26 PHOTOS) ─────────────────────── */
+/* ─────────────────────── DATA (33 PHOTOS) ─────────────────────── */
 const PHOTOS = [
   {
     id: 1,
@@ -188,6 +188,61 @@ const PHOTOS = [
     thumb: "gal26",
     alt: "სტუმრების მიღება ცენტრში",
     cols: 2, rows: 1,
+  },  {
+    id: 27,
+    src: "/gal27.webp",
+    thumb: "gal27",
+    alt: "ბავშვები და გუნდი ღონისძიებაზე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 28,
+    src: "/gal28.webp",
+    thumb: "gal28",
+    alt: "ოფიციალური ვიზიტი ცენტრში",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 29,
+    src: "/gal29.webp",
+    thumb: "gal29",
+    alt: "სტუმრები და ცენტრის ხელმძღვანელობა",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 30,
+    src: "/gal30.webp",
+    thumb: "gal30",
+    alt: "აუტიზმის ცნობიერების დღე",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 31,
+    src: "/gal31.webp",
+    thumb: "gal31",
+    alt: "სპეციალისტი და პატარა პაციენტი",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 32,
+    src: "/gal32.webp",
+    thumb: "gal32",
+    alt: "ხატვის აქტივობა ბავშვებთან",
+    cols: 1, rows: 1,
+    small: true,
+  },
+  {
+    id: 33,
+    src: "/gal33.webp",
+    thumb: "gal33",
+    alt: "ზეიმი ცენტრში — ტორტის ჭრა",
+    cols: 1, rows: 1,
+    small: true,
   },
 ];
 
@@ -235,7 +290,7 @@ function LightboxFull({ photos, currentIndex, onClose, onNext, onPrev, onThumb }
       </button>
       <div className="lb-stage" onClick={(e) => e.stopPropagation()}>
         <div className="lb-img-wrap">
-          <img key={photo.id} src={photo.src} alt={photo.alt} className="lb-img" />
+          <img key={photo.id} src={photo.src} alt={photo.alt} className={"lb-img" + (photo.small ? " lb-img--small" : "")} />
           <div className="lb-img-shine" />
         </div>
       </div>
@@ -429,6 +484,8 @@ export default function GalleryPage() {
         @keyframes lb-slide { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
         .lb-img-wrap { position: relative; border-radius: 20px; overflow: hidden; background: var(--navy-card); }
         .lb-img { width: 100%; max-height: 80vh; object-fit: contain; display: block; border-radius: 20px; }
+        /* დაბალი გარჩევადობის ფოტოები ზედმეტად არ დიდდება, რომ არ გაბუნდოვანდეს */
+        .lb-img--small { width: min(100%, 480px); margin: 0 auto; }
         .lb-img-shine { position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%); pointer-events: none; }
         .lb-strip { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; padding: 10px 16px; background: rgba(6,12,24,0.85); border: 1px solid var(--w08); border-radius: 18px; backdrop-filter: blur(12px); z-index: 10001; max-width: 90vw; overflow-x: auto; scrollbar-width: none; }
         .lb-strip::-webkit-scrollbar { display: none; }
