@@ -447,6 +447,19 @@ export default function Hero() {
           background-clip: text;
           color: transparent !important;
         }
+        /* ლურჯი კონტური (საიტის ფერი). paint-order — კონტური ასოს გარეთ იხატება,
+           ასო არ თხელდება */
+        .hero-heading .word {
+          -webkit-text-stroke: 0.09em #1D4ED8;
+          paint-order: stroke fill;
+        }
+        /* ოქროსფერ გრადიენტზე stroke ასოს ათხელებს, ამიტომ კონტური drop-shadow-ით */
+        .accent-word .word {
+          -webkit-text-stroke: 0;
+          filter:
+            drop-shadow(0.045em 0 0 #1D4ED8) drop-shadow(-0.045em 0 0 #1D4ED8)
+            drop-shadow(0 0.045em 0 #1D4ED8) drop-shadow(0 -0.045em 0 #1D4ED8);
+        }
         @keyframes wordUp {
           0% { opacity: 0; transform: translateY(115%); }
           100% { opacity: 1; transform: translateY(0); }
