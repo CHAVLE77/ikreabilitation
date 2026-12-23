@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { MAP_H, MAP_W, STREETS } from "../../data/branchMaps";
 import "../branches.css";
 
 /* ფილიალები: ახლის დასამატებლად საკმარისია ერთი ჩანაწერი აქ */
@@ -41,89 +42,46 @@ const BRANCHES = [
 
 const directionsUrl = (b) => `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`;
 
-/* ─── მსუბუქი რუკა ───
-   Google-ის ინტერაქტიული რუკა ტელეფონზე მძიმეა, ამიტომ ჯერ მხოლოდ
-   რამდენიმე პატარა სურათი (OpenStreetMap) იტვირთება. */
-const ZOOM = 16;
-const TILE = 256;
-
-function tilesAround({ lat, lng }, width, height) {
-  const n = 2 ** ZOOM;
-  const rad = (lat * Math.PI) / 180;
-  const x = ((lng + 180) / 360) * n * TILE;
-  const y = ((1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2) * n * TILE;
-  const left = x - width / 2;
-  const top = y - height / 2;
-  const tiles = [];
-  for (let ty = Math.floor(top / TILE); ty * TILE < top + height; ty++) {
-    for (let tx = Math.floor(left / TILE); tx * TILE < left + width; tx++) {
-      tiles.push({
-        key: `${tx}-${ty}`,
-        src: `https://tile.openstreetmap.org/${ZOOM}/${tx}/${ty}.png`,
-        left: Math.round(tx * TILE - left),
-        top: Math.round(ty * TILE - top),
-      });
-    }
-  }
-  return tiles;
-}
-
+/* ─── რუკა ───
+   ჯერ ჩვენივე დახატული რუკა ჩანს (ერთი პატარა ფაილი, scripts/branchMaps.mjs).
+   Google-ის მძიმე ინტერაქტიული რუკა მხოლოდ მოთხოვნისას იტვირთება. */
 function BranchMap({ branch }) {
   const boxRef = useRef(null);
-  const [size, setSize] = useState(null);
-  const [near, setNear] = useState(false);
-  // Google-ის რუკა: null, ან ზომა, რომლისთვისაც ჩაიტვირთა
+  const [size, setSize] = useState("");
   const [live, setLive] = useState(false);
   const [liveReady, setLiveReady] = useState(false);
 
   useEffect(() => {
-    const el = boxRef.current;
+    if (!live) return;
     let timer;
-    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
-    const ro = new ResizeObserver(() => {
+    const ro = new ResizeObserver(([e]) => {
       clearTimeout(timer);
-      timer = setTimeout(measure, 150);
+      timer = setTimeout(() => setSize(`${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`), 150);
     });
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        setNear(true);
-        io.disconnect();
-      },
-      { rootMargin: "600px 0px" }
-    );
-    measure();
-    ro.observe(el);
-    io.observe(el);
-    return () => { clearTimeout(timer); ro.disconnect(); io.disconnect(); };
-  }, []);
-
-  const tiles = near && size ? tilesAround(branch, size.w, size.h) : [];
+    ro.observe(boxRef.current);
+    return () => { clearTimeout(timer); ro.disconnect(); };
+  }, [live]);
 
   return (
     <div className="br-map" ref={boxRef}>
-      <div className="br-tiles" aria-hidden="true">
-        {tiles.map((t) => (
-          <img
-            key={t.key}
-            src={t.src}
-            alt=""
-            width={TILE}
-            height={TILE}
-            decoding="async"
-            draggable={false}
-            style={{ left: t.left, top: t.top }}
-          />
-        ))}
+      <div className="br-drawn" style={{ width: MAP_W, height: MAP_H }} aria-hidden="true">
+        <img src={`/maps/${branch.id}.svg`} alt="" width={MAP_W} height={MAP_H} loading="lazy" decoding="async" draggable={false} />
+        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} width={MAP_W} height={MAP_H}>
+          {STREETS[branch.id].map(([name, x, y, angle, main]) => (
+            <text key={name} className={main ? "br-street br-street--main" : "br-street"} transform={`translate(${x} ${y}) rotate(${angle})`} dy="0.35em">
+              {name}
+            </text>
+          ))}
+        </svg>
       </div>
       <span className="br-pin" aria-hidden="true">
-        <MapPin size={40} strokeWidth={1.6} />
+        <MapPin size={52} strokeWidth={1.4} />
       </span>
 
       {live && size && (
         <iframe
           // Google-ის რუკა ზომის ცვლილებას ვერ ერგება, ამიტომ თავიდან იხატება
-          key={`${size.w}x${size.h}`}
+          key={size}
           src={branch.embed}
           title={`${branch.city}: ინტერაქტიული რუკა`}
           className={`br-live ${liveReady ? "br-live--ready" : ""}`}
@@ -134,14 +92,9 @@ function BranchMap({ branch }) {
       {!liveReady && (
         <>
           <button type="button" className="br-open-map" disabled={live} onClick={() => setLive(true)}>
-            {live ? "იტვირთება…" : "რუკის გადიდება და მოძრაობა"}
+            {live ? "იტვირთება…" : "ინტერაქტიული რუკა"}
           </button>
-          <a
-            className="br-credit"
-            href="https://www.openstreetmap.org/copyright"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="br-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
             © OpenStreetMap
           </a>
         </>

@@ -3,6 +3,7 @@ import { BOOKING_EVENT, BOOKING_HASH, openBooking } from "../booking";
 import { useState, useEffect, useRef } from "react";
 import { SERVICES } from "../../data/services";
 import Branches from "./branches";
+import GoogleReview from "./googleReview";
 import '../contact.css'
 const SERVICE_OPTIONS = SERVICES.map((s) => s.title);
 
@@ -488,6 +489,7 @@ export default function Contact({ asPage = false }) {
 
           <div className={`bx-section ${visible ? "bx-section--in" : ""}`}>
             <Branches />
+            <GoogleReview />
           </div>
         </div>
 

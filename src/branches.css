@@ -2,7 +2,6 @@
 .br-root {
   display: grid;
   grid-template-columns: minmax(320px, 5fr) 7fr;
-  min-height: 500px;
   border-radius: 24px;
   overflow: hidden;
   background: var(--navy-2);
@@ -92,23 +91,33 @@
 .br-btn--main:hover { background: var(--gold-light); border-color: var(--gold-light); }
 
 /* ─── რუკა ─── */
-.br-map { position: relative; min-height: 320px; overflow: hidden; background: #dfe5ea; }
-.br-tiles { position: absolute; inset: 0; animation: br-in 0.35s ease both; }
-.br-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; user-select: none; }
-@keyframes br-in { from { opacity: 0; } }
+.br-map { position: relative; min-height: 440px; overflow: hidden; background: #1a3664; }
+/* ზომა ყოველთვის 1:1-ზეა, ჩარჩო მხოლოდ კიდეებს ჭრის: რუკა არასდროს იჭიმება */
+.br-drawn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.br-drawn img, .br-drawn svg { position: absolute; inset: 0; max-width: none; user-select: none; }
+.br-street {
+  text-anchor: middle;
+  font: 500 11.5px 'Noto Sans Georgian', sans-serif;
+  fill: #dbe6f8;
+  stroke: #14294f;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.br-street--main { font-size: 13px; font-weight: 600; fill: #fff; }
 
 .br-pin {
   position: absolute;
   left: 50%;
   top: 50%;
   display: flex;
-  transform: translate(-50%, -92%);
-  color: #fff;
-  filter: drop-shadow(0 3px 4px rgba(15,35,68,0.4));
+  transform: translate(-50%, -94%);
+  color: var(--navy);
+  filter: drop-shadow(0 6px 6px rgba(6,16,36,0.55));
   pointer-events: none;
 }
-.br-pin path { fill: #1D4ED8; }
-.br-pin circle { fill: #fff; }
+.br-pin path { fill: var(--gold-light); }
+.br-pin circle { fill: var(--navy); }
 
 .br-live {
   position: absolute;
@@ -140,21 +149,21 @@
 .br-open-map:disabled { cursor: progress; }
 .br-credit {
   position: absolute;
-  right: 0;
-  top: 0;
+  right: 14px;
+  top: 12px;
   padding: 3px 8px;
-  background: rgba(255,255,255,0.86);
-  color: #26374f;
+  border-radius: 6px;
+  background: rgba(15,35,68,0.82);
+  color: #dbe6f8;
   font-size: 11px;
   text-decoration: none;
-  border-bottom-left-radius: 6px;
 }
 .br-credit:hover { text-decoration: underline; }
 
 @media (max-width: 960px) {
-  .br-root { grid-template-columns: 1fr; min-height: 0; }
+  .br-root { grid-template-columns: 1fr; }
   .br-side { padding: 24px 0 0; }
-  .br-map { min-height: 0; height: clamp(280px, 74vw, 400px); }
+  .br-map { min-height: 0; height: clamp(320px, 88vw, 440px); }
 }
 @media (max-width: 565px) {
   .br-root { border-radius: 18px; }
