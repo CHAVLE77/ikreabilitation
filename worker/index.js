@@ -3,7 +3,7 @@ import { SYSTEM_PROMPT, nowLine } from "./prompt.js";
 import { MAX_MESSAGE, MAX_TURNS } from "../data/chatLimits.js";
 import { keepAlive } from "./keepAlive.js";
 
-const MODEL = "claude-opus-5-6";
+const MODEL = "claude-haiku-5-5";
 const MAX_BODY = 64 * 1024;
 const MAX_REPLY = 6000;
 
@@ -72,12 +72,10 @@ async function chat(request, env) {
   if (!everyone.success) return fail(429, "busy");
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 60_000 });
-  const stream = client.beta.messages.stream({
+  const stream = client.messages.stream({
     model: MODEL,
     max_tokens: 6000, // ფიქრიც აქ ითვლება; ხარჯის ზედა ზღვარი ერთ პასუხზე
     output_config: { effort: "medium" },
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
     system: [
       { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
       { type: "text", text: nowLine() },
