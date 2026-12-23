@@ -28,12 +28,13 @@
 }
 .gr-read:hover { text-decoration-color: currentColor; }
 
-.gr-rate { display: flex; flex-direction: column; align-items: center; text-decoration: none; border-radius: 16px; }
-.gr-stars { display: flex; gap: 8px; color: #FBBC04; }
-.gr-stars svg { fill: rgba(251,188,4,0.1); transition: fill 0.2s ease; transition-delay: calc(var(--i) * 45ms); }
-.gr-rate:hover .gr-stars svg,
-.gr-rate:focus-visible .gr-stars svg,
-.gr-rate:active .gr-stars svg { fill: #FBBC04; }
+.gr-rate { display: flex; flex-direction: column; align-items: center; width: 312px; }
+.gr-stars { display: flex; justify-content: center; color: #FBBC04; }
+.gr-legend { width: 100%; margin: 0 0 10px; padding: 0; font-size: 16px; font-weight: 600; text-align: center; color: #fff; }
+.gr-star { position: relative; display: flex; padding: 6px 4px; border-radius: 10px; color: inherit; }
+.gr-star svg { fill: rgba(251,188,4,0.1); transition: fill 0.15s ease; }
+.gr-star--on svg { fill: #FBBC04; }
+.gr-star:focus-visible { outline: 2px solid var(--gold-light); }
 
 .gr-btn {
   display: inline-flex;
@@ -41,7 +42,8 @@
   justify-content: center;
   gap: 12px;
   min-height: 50px;
-  margin-top: 20px;
+  width: 100%;
+  margin-top: 14px;
   padding: 0 24px;
   border-radius: 12px;
   background: #fff;
@@ -49,17 +51,16 @@
   font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
+  text-decoration: none;
   transition: background-color 0.2s ease;
 }
-.gr-rate:hover .gr-btn { background: #e8effb; }
-.gr-hint { margin-top: 12px; font-size: 13px; line-height: 1.5; color: rgba(226,232,240,0.72); text-align: center; }
-.gr-rate:focus-visible, .gr-read:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+.gr-btn:hover { background: #e8effb; }
+/* ორ ხაზს ადგილი წინასწარ აქვს, არჩევისას ბლოკი არ ხტება */
+.gr-hint { min-height: 3em; margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: rgba(226,232,240,0.72); text-align: center; }
+.gr-btn:focus-visible, .gr-read:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
 
 @media (max-width: 760px) {
   .gr-root { grid-template-columns: 1fr; gap: 24px; margin-top: 16px; padding: 28px 20px; border-radius: 18px; }
   .gr-title { font-size: 21px; }
-  .gr-stars { width: 100%; justify-content: space-between; max-width: 300px; }
-  .gr-btn { width: 100%; }
-  .gr-rate { align-items: stretch; }
-  .gr-stars { align-self: center; }
+  .gr-rate { width: 100%; }
 }

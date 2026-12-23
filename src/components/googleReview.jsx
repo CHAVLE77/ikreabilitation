@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import "../googleReview.css";
 
@@ -17,15 +18,20 @@ function GoogleMark() {
   );
 }
 
-/* ვარსკვლავს მომხმარებელი თვითონ Google-ის ფანჯარაში ირჩევს: Google სხვა
-   საიტიდან გაგზავნილ შეფასებას არ იღებს. ამიტომ აქ მთელი ბლოკი ერთი ბმულია. */
+/* Google სხვა საიტიდან არჩეულ ვარსკვლავებს არ იღებს და ბმულითაც ვერ გადავცემთ,
+   ამიტომ ვარსკვლავი პირდაპირ Google-ის ფანჯარას ხსნის, სადაც იგივე უნდა მონიშნონ.
+   ყველა შეფასება, დაბალიც, ერთსა და იმავე ადგილას მიდის. */
 export default function GoogleReview() {
+  const [rating, setRating] = useState(0);
+  const [hovered, setHovered] = useState(0);
+  const shown = hovered || rating;
+
   return (
     <section className="gr-root" aria-labelledby="gr-title">
       <div className="gr-text">
         <h3 className="gr-title" id="gr-title">შეაფასეთ ჩვენი კლინიკა</h3>
         <p className="gr-sub">
-          თქვენი შეფასება პირდაპირ Google-ზე გამოქვეყნდება და სხვა ოჯახებს არჩევანში დაეხმარება.
+          აირჩიეთ ვარსკვლავები და შეფასება Google-ზე გამოაქვეყნეთ. ის სხვა ოჯახებს არჩევანში დაეხმარება.
         </p>
         <a className="gr-read" href={READ_URL} target="_blank" rel="noopener noreferrer">
           სხვების შეფასებები
@@ -33,18 +39,34 @@ export default function GoogleReview() {
         </a>
       </div>
 
-      <a className="gr-rate" href={WRITE_URL} target="_blank" rel="noopener noreferrer" aria-label="კლინიკის შეფასება Google-ზე, იხსნება ახალ ფანჯარაში">
-        <span className="gr-stars" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <Star key={i} size={44} strokeWidth={1.5} style={{ "--i": i }} />
+      <div className="gr-rate">
+        <p className="gr-legend" id="gr-ask">რამდენ ვარსკვლავს დაგვიწერთ?</p>
+        <div className="gr-stars" role="group" aria-labelledby="gr-ask" onPointerLeave={() => setHovered(0)}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <a
+              key={n}
+              href={WRITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`gr-star ${n <= shown ? "gr-star--on" : ""}`}
+              aria-label={`${n} ვარსკვლავი, იხსნება Google-ის ფანჯარა`}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(n)}
+              onClick={() => setRating(n)}
+            >
+              <Star size={44} strokeWidth={1.5} aria-hidden="true" />
+            </a>
           ))}
-        </span>
-        <span className="gr-btn">
+        </div>
+        <a className="gr-btn" href={WRITE_URL} target="_blank" rel="noopener noreferrer">
           <GoogleMark />
-          Google-ზე შეფასება
-        </span>
-        <span className="gr-hint">ვარსკვლავებს Google-ის ფანჯარაში აირჩევთ</span>
-      </a>
+          {rating ? "გაგრძელება Google-ზე" : "Google-ზე შეფასება"}
+        </a>
+        <p className="gr-hint" aria-live="polite">
+          {rating
+            ? `თქვენი არჩევანი: ${rating} ვარსკვლავი. Google-ის ფანჯარაშიც ${rating} მონიშნეთ და გამოაქვეყნეთ.`
+            : "ვარსკვლავზე დაჭერით Google-ის ფანჯარა გაიხსნება"}
+        </p>
+      </div>
     </section>
   );
 }
