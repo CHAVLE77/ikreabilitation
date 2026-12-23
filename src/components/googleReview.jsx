@@ -7,14 +7,8 @@ const PLACE_ID = "ChIJZ_91NxKHZ0ARGUndIj-j24c";
 const WRITE_URL = `https://search.google.com/local/writereview?placeid=${PLACE_ID}`;
 const READ_URL = `https://search.google.com/local/reviews?placeid=${PLACE_ID}`;
 
-/* კომპიუტერზე არჩეულ ვარსკვლავს ბმულის ბოლო რიცხვით ვცდილობთ გადავცეთ. ეს
-   Google-ის არაოფიციალური გზაა: თუ აღარ იმუშავებს, ფორმა მაინც გაიხსნება.
-   ტელეფონზე იგივე ბმული ფორმის ნაცვლად ძიებას ხსნის, ამიტომ იქ ჩვეულებრივია. */
-const isPhone = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-const rateUrl = (n) =>
-  !n || isPhone()
-    ? WRITE_URL
-    : `https://www.google.com/search?hl=ka&q=${encodeURIComponent("ირმა ხვიჩიას რეაბილიტაციის ცენტრი")}&ludocid=9789597706583099673#lrd=0x406787123775ff67:0x87dba33f22dd4919,3,${n}`;
+/* Google ბმულით გადაცემულ ვარსკვლავს აღარ იღებს (შემოწმდა 2026-12-ში, #lrd=…,3,N),
+   ამიტომ ყველა ვარსკვლავი სტანდარტულ ფორმას ხსნის. */
 
 /* არჩეული შეფასება ამ მოწყობილობაზე ინახება და განახლებისას არ ქრება */
 const STORE_KEY = "ikr-google-rating";
@@ -81,7 +75,7 @@ export default function GoogleReview() {
           {[1, 2, 3, 4, 5].map((n) => (
             <a
               key={n}
-              href={rateUrl(n)}
+              href={WRITE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={`gr-star ${n <= shown ? "gr-star--on" : ""}`}
@@ -93,13 +87,13 @@ export default function GoogleReview() {
             </a>
           ))}
         </div>
-        <a className="gr-btn" href={rateUrl(rating)} target="_blank" rel="noopener noreferrer">
+        <a className="gr-btn" href={WRITE_URL} target="_blank" rel="noopener noreferrer">
           <GoogleMark />
           {rating ? "გაგრძელება Google-ზე" : "Google-ზე შეფასება"}
         </a>
         <p className="gr-hint">
           {rating
-            ? `Google-ის ფანჯარაში ${rating} ვარსკვლავი დაადასტურეთ და გამოაქვეყნეთ.`
+            ? `Google-ის ფანჯარაშიც ${rating} ვარსკვლავი მონიშნეთ და გამოაქვეყნეთ.`
             : "ვარსკვლავზე დაჭერით Google-ის ფანჯარა გაიხსნება"}
         </p>
       </div>
