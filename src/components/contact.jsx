@@ -1,5 +1,8 @@
+import { useLocation } from "react-router-dom";
+import { BOOKING_EVENT, BOOKING_HASH, openBooking } from "../booking";
 import { useState, useEffect, useRef } from "react";
 import { SERVICES } from "../../data/services";
+import Branches from "./branches";
 import '../contact.css'
 const SERVICE_OPTIONS = SERVICES.map((s) => s.title);
 
@@ -10,48 +13,6 @@ const EEG_DURATIONS = ["1 საათიანი", "1-3 საათიან�
 const HOURS = [
   { day: "ორშაბათი – პარასკევი", time: "09:00 – 19:00", open: true },
   { day: "შაბათი - კვირა",               time: "დახურულია",      open: false },
-];
-
-/* ფილიალები — თითოეულს დაუმატე შენი რეალური სახელი, მისამართი, ტელეფონი, ფოტო და რუკის ლინკი */
-const BRANCHES = [
-  { 
-    id: "batumi-main", 
-    city: "ბათუმი",
-    name: "მთავარი ფილიალი",
-    address: "ექვთიმე თაყაიშვილის 58",
-    phone: "+995 32 2 423 864",
-    hours: "09:00 – 19:00",
-    isOpen: true,
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000.0!2d41.6282323!3d41.6410399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x406787123775ff67%3A0x87dba33f22dd4919!2sIrma%20Khvichia%20Rehabilitation%20Center!5e0!3m2!1sen!2sge!4v1740000000000",
-    mapLink: 
-      "https://www.google.com/maps/place/%E1%83%98%E1%83%A0%E1%83%9B%E1%83%90+%E1%83%AE%E1%83%95%E1%83%98%E1%83%A9%E1%83%98%E1%83%90%E1%83%A1+%E1%83%A0%E1%83%94%E1%83%90%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A2%E1%83%90%E1%83%AA%E1%83%98%E1%83%98%E1%83%A1+%E1%83%AA%E1%83%94%E1%83%9C%E1%83%A2%E1%83%A0%E1%83%98",
-  },
-  {
-  id: "qeda",
-  city: "ქედა",
-  name: "ფილიალი #2",
-  address: "შოთა რუსთაველის 7",
-  phone: "+995 32 2 555 321",
-  hours: "09:00 – 18:00",
-  isOpen: true,
-
-  mapEmbed: "https://www.google.com/maps?q=41.596931,41.937229&output=embed",
-
- mapLink: "https://www.google.com/maps?q=41.596931,41.937229"
-},
-{
-  id: "xulo",
-  city: "ხულო",
-  name: "ფილიალი #2",
-  address: "მ. აბაშიძის პირველი შესახვევი 3",
-  phone: "+995 32 2 555 321",
-  hours: "09:00 – 18:00",
-  isOpen: true,
-
-mapEmbed: "https://www.google.com/maps?q=41.643280,42.312358&output=embed",
-mapLink: "https://www.google.com/maps?q=41.643280,42.312358",
-},
-  
 ];
 
 const CONTACT_ITEMS = [
@@ -82,7 +43,7 @@ const CONTACT_ITEMS = [
     label: "ტელეფონი",
     value: "+995 32 2 423 864",
     sub: "ორშ–პარ, 09:00–19:00",
-    link: "tel:+995 32 2 423 864",
+    link: "tel:+995322423864",
     color: "#10B981", 
     colorRgb: "16,185,129",
   },
@@ -126,134 +87,8 @@ function ContactItem({ item, visible, delay }) {
   );
 }
 
-/* ─────────────── BRANCH EXPLORER ───────────────
-   ფილიალების ინტერაქტიული სია: მარცხნივ ირჩევ ფილიალს,
-   მარჯვნივ ჩნდება მისი დეტალები და ფოტო/რუკის ბმული. */
-function BranchExplorer({ branches, visible }) {
-  const [selected, setSelected] = useState(branches[0]);
-  // ერთხელ ჩატვირთული რუკები მეხსიერებაში რჩება — ფილიალებს შორის
-  // გადართვისას iframe თავიდან აღარ იტვირთება
-  const [loadedMaps, setLoadedMaps] = useState(() => [branches[0].id]);
-  // Google-ის რუკა ჩარჩოს ზომის ცვლილებას (მაგ. ეკრანის მობრუნება) ყოველთვის
-  // ვერ ერგება და პატარა კუთხეში რჩება — ზომის შეცვლისას რუკას თავიდან ვხატავთ
-  const previewRef = useRef(null);
-  const [mapSizeKey, setMapSizeKey] = useState("");
-  useEffect(() => {
-    const el = previewRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    let timer;
-    let last = null; // პირველი გაზომვა მხოლოდ იმახსოვრებს ზომას, რუკას არ ტვირთავს თავიდან
-    const ro = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      const size = `${Math.round(width)}x${Math.round(height)}`;
-      if (last === null) { last = size; return; }
-      if (size === last) return;
-      last = size;
-      clearTimeout(timer);
-      timer = setTimeout(() => setMapSizeKey(size), 400);
-    });
-    ro.observe(el);
-    return () => { clearTimeout(timer); ro.disconnect(); };
-  }, []);
-  const selectBranch = (b) => {
-    setSelected(b);
-    setLoadedMaps((ids) => (ids.includes(b.id) ? ids : [...ids, b.id]));
-  };
-
-  return (
-    <div className={`bx-root ${visible ? "bx-root--in" : ""}`}>
-      <div className="bx-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1"/>
-        </svg>
-        ჩვენი ფილიალები
-      </div>
-
-      <div className="bx-grid">
-        <div className="bx-list">
-          {branches.map((b) => {
-            const isActive = selected.id === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => selectBranch(b)}
-                className={`bx-card ${isActive ? "bx-card--active" : ""}`}
-              >
-                <div className="bx-card-top">
-                  <div>
-                    <span className="bx-card-city">{b.city}</span>
-                    <h4 className="bx-card-name">{b.name}</h4>
-                  </div>
-                  <span className={`bx-badge ${b.isOpen ? "bx-badge--open" : "bx-badge--closed"}`}>
-                    {b.isOpen ? "ღიაა" : "დაკეტილია"}
-                  </span>
-                </div>
-                <div className="bx-card-rows">
-                  <div className="bx-card-row">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
-                    </svg>
-                    <span>{b.address}</span>
-                  </div>
-                  <div className="bx-card-row">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                    <span>{b.hours}</span>
-                  </div>
-                  <div className="bx-card-row">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                    </svg>
-                    <span>{b.phone}</span>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="bx-detail">
-          <div className="bx-detail-eyebrow">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-            </svg>
-            არჩეული ლოკაცია
-          </div>
-          <h3 className="bx-detail-title">{selected.name} — {selected.city}</h3>
-          <p className="bx-detail-address">{selected.address}</p>
- 
-          <div className="bx-detail-preview" ref={previewRef}>
-            {branches
-              .filter((b) => loadedMaps.includes(b.id))
-              .map((b) => (
-                <iframe
-                  key={`${b.id}-${mapSizeKey}`}
-                  src={b.mapEmbed}
-                  loading="lazy"
-                  title={`${b.name} — რუკა`}
-                  className={"bx-map" + (b.id === selected.id ? " bx-map--active" : "")}
-                  aria-hidden={b.id !== selected.id}
-                  tabIndex={b.id === selected.id ? 0 : -1}
-                />
-              ))}
-          </div>
-
-          <a href={selected.mapLink} target="_blank" rel="noopener noreferrer" className="bx-detail-link">
-            Google Maps-ზე გახსნა
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-} 
-
 /* ─────────────── MAIN COMPONENT ─────────────── */
-export default function Contact() {
+export default function Contact({ asPage = false }) {
   const [visible, setVisible] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -268,6 +103,12 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const rootRef = useRef(null);
   const formRef = useRef(null);
+  const location = useLocation();
+
+  const scrollToForm = (behavior) => {
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    formRef.current?.scrollIntoView({ behavior: calm ? "instant" : behavior, block: "start" });
+  };
 
   // ეეგ სერვისის ამოცნობა (ქართული და ინგლისური ჩანაწერებისთვის)
   const isEEG = /eeg|ეეგ/i.test(formData.service);
@@ -279,23 +120,54 @@ export default function Contact() {
     );
     if (rootRef.current) obs.observe(rootRef.current);
 
-    const preselectedSpecialist = sessionStorage.getItem("selectedSpecialist");
-    if (preselectedSpecialist) {
-      setFormData(prev => ({ ...prev, specialist: preselectedSpecialist }));
-      sessionStorage.removeItem("selectedSpecialist");
-    }
+    // სხვა გვერდიდან ან ჩატიდან წინასწარ არჩეული სპეციალისტი/სერვისი
+    const applyPreselection = () => {
+      const preselectedSpecialist = sessionStorage.getItem("selectedSpecialist");
+      if (preselectedSpecialist) {
+        setFormData(prev => ({ ...prev, specialist: preselectedSpecialist }));
+        sessionStorage.removeItem("selectedSpecialist");
+      }
 
-    const preselectedService = sessionStorage.getItem("selectedService");
-    if (preselectedService) {
-      setFormData(prev => ({ ...prev, service: preselectedService }));
-      sessionStorage.removeItem("selectedService");
-      setTimeout(() => {
-        formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 300);
-    }
+      const preselectedService = sessionStorage.getItem("selectedService");
+      if (preselectedService) {
+        setFormData(prev => ({ ...prev, service: preselectedService }));
+        sessionStorage.removeItem("selectedService");
+      }
 
-    return () => obs.disconnect();
+    };
+
+    const onBook = () => {
+      applyPreselection();
+      // მოდალი ჯერ უნდა დაიხუროს და სქროლი განიბლოკოს
+      timer = setTimeout(() => scrollToForm("smooth"), 60);
+    };
+
+    let timer;
+    applyPreselection();
+    window.addEventListener(BOOKING_EVENT, onBook);
+
+    return () => {
+      clearTimeout(timer);
+      obs.disconnect();
+      window.removeEventListener(BOOKING_EVENT, onBook);
+    };
   }, []);
+
+  // /contact#booking: სხვა გვერდიდან მოსვლისას ფორმა მაშინვე ჩანს,
+  // იმავე გვერდზე ხელახლა დაჭერისას კი რბილად ჩამოდის
+  const arrivedRef = useRef(false);
+  useEffect(() => {
+    if (location.hash !== BOOKING_HASH) {
+      arrivedRef.current = true;
+      return;
+    }
+    if (arrivedRef.current) {
+      openBooking();
+      return;
+    }
+    arrivedRef.current = true;
+    scrollToForm("instant");
+  }, [location.key, location.hash]);
 
   const handleSubmit = async (e) => {
   e.preventDefault();
@@ -389,12 +261,19 @@ export default function Contact() {
               <div className="ct-eyebrow-dot" />
               დაგვიკავშირდით
             </div>
-            <h2 className="ct-title">
-              ჩვენ <span>მზად ვართ</span><br />
-              თქვენს გვერდით
-            </h2>
+            {asPage ? (
+              <h1 className="ct-title">
+                რეაბილიტაციის ცენტრი<br />
+                <span>ბათუმში — კონტაქტი</span>
+              </h1>
+            ) : (
+              <h2 className="ct-title">
+                ჩვენ <span>მზად ვართ</span><br />
+                თქვენს გვერდით
+              </h2>
+            )}
             <p className="ct-lead">
-              გვიბარეთ ზარი, გამოაგზავნეთ შეტყობინება ან მობრძანდით პირდაპირ —
+              დაგვირეკეთ, გამოაგზავნეთ შეტყობინება ან მობრძანდით პირდაპირ —
               პირველი ნაბიჯი ყოველთვის ჩვენთანაა.
             </p>
           </header>
@@ -403,7 +282,7 @@ export default function Contact() {
             <div className="ct-left">
               <div className={`ct-info-strip ${visible ? "ct-info-strip--in" : ""}`}>
                 {CONTACT_ITEMS.map((item, i) => (
-                  <ContactItem key={item.id} item={item} visible={visible} delay={i * 0.1} />
+                  <ContactItem key={item.id} item={item} visible={visible} delay={i * 0.05} />
                 ))}
               </div>
 
@@ -444,7 +323,7 @@ export default function Contact() {
             </div>
 
             <div className={`ct-right ${visible ? "ct-right--in" : ""}`}>
-              <div className="ct-form-card" ref={formRef}>
+              <div className="ct-form-card" id="booking" ref={formRef}>
                 <div className="ct-form-head">
                   <h3 className="ct-form-title">დაჯავშნეთ ვიზიტი</h3>
                   <p className="ct-form-sub">დაგიკავშირდებით მოკლე ხანში</p>
@@ -521,6 +400,10 @@ export default function Contact() {
                           {name}
                         </option>
                       ))}
+                      {/* მთავარი გვერდის სერვისი, რომელიც სიაში არ არის */}
+                      {formData.service && !SERVICE_OPTIONS.includes(formData.service) && (
+                        <option value={formData.service}>{formData.service}</option>
+                      )}
                     </select>
                   </div>
 
@@ -604,12 +487,11 @@ export default function Contact() {
           </div>
 
           <div className={`bx-section ${visible ? "bx-section--in" : ""}`}>
-            <BranchExplorer branches={BRANCHES} visible={visible} />
+            <Branches />
           </div>
         </div>
 
         <footer className="ft-root">
-          <div className="ft-gold-line" />
           <div style={{ maxWidth:1200, margin:'0 auto', padding:'60px 32px 44px', display:'grid', gridTemplateColumns:'2fr 1fr 1.4fr 1.4fr', gap:44 }}>
             <div>
               <div style={{ display:'flex', gap:12, marginBottom:20 }}>
@@ -665,7 +547,7 @@ export default function Contact() {
             <div>
               <h4 style={{ color:'#F5A623', fontSize:11, fontWeight:800, letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:18 }}>ნავიგაცია</h4>
               <nav style={{ display:'flex', flexDirection:'column', gap:10 }}>
-                {[{label:"მთავარი",href:"#home"},{label:"ჩვენს შესახებ",href:"/about"},{label:"სერვისები",href:"/services"},{label:"გალერეა",href:"/gallery"},{label:"კონტაქტი",href:"#contact"}].map(l=>(
+                {[{label:"მთავარი",href:"/"},{label:"ჩვენს შესახებ",href:"/about"},{label:"სერვისები",href:"/services"},{label:"ფიზიკური თერაპია",href:"/fizikuri"},{label:"ფიზიოთერაპია",href:"/fizio"},{label:"სპეციალისტები",href:"/team"},{label:"გალერეა",href:"/gallery"},{label:"კონტაქტი",href:"#contact"}].map(l=>(
                   <a key={l.label} href={l.href} style={{ fontSize:13, color:'rgba(255,255,255,0.5)', textDecoration:'none', display:'flex', alignItems:'center', gap:8 }}>
                     <span style={{ width:3, height:3, background:'rgba(245,166,35,0.6)', borderRadius:'50%', flexShrink:0 }} />{l.label}
                   </a>
@@ -689,7 +571,7 @@ export default function Contact() {
               <div style={{ display:'flex', flexDirection:'column', gap:10, marginBottom:22 }}>
                 {[
                   { icon:<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>, text:"ექვთიმე თაყაიშვილის 58 ბათუმი", href:null },
-                  { icon:<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>, text:"+995 032 242 38 64", href:"tel:+995032242386" },
+                  { icon:<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>, text:"+995 32 2 423 864", href:"tel:+995322423864" },
                   { icon:<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>, text:"ikrehabilitation@gmail.com", href:"mailto:ikrehabilitation@gmail.com" },
                 ].map((c, i) => (
                   <div key={i} style={{ display:'flex', gap:10, alignItems:'flex-start' }}>
@@ -701,7 +583,7 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
-              <a href="#contact" style={{ display:'inline-flex', alignItems:'center', gap:7, padding:'10px 18px', background:'rgba(245,166,35,0.1)', border:'1px solid rgba(245,166,35,0.35)', borderRadius:100, color:'#F5A623', fontSize:11.5, fontWeight:700, textDecoration:'none' }}>
+              <a href={BOOKING_HASH} onClick={(e) => { e.preventDefault(); openBooking(); }} style={{ display:'inline-flex', alignItems:'center', gap:7, padding:'10px 18px', background:'rgba(245,166,35,0.1)', border:'1px solid rgba(245,166,35,0.35)', borderRadius:100, color:'#F5A623', fontSize:11.5, fontWeight:700, textDecoration:'none' }}>
                 ჩაეწერე კონსულტაციაზე
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>

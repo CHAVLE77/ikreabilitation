@@ -23,13 +23,13 @@
           width: 560px; height: 560px;
           background: radial-gradient(circle, rgba(40,133,239,0.18) 0%, rgba(40,133,239,0.05) 50%, transparent 70%);
           top: -140px; right: -80px;
-          animation: blob-float 18s ease-in-out infinite;
+
         }
         .blob-2 {
           width: 420px; height: 420px;
           background: radial-gradient(circle, rgba(43,74,138,0.15) 0%, rgba(27,42,74,0.04) 50%, transparent 70%);
           bottom: -100px; left: -60px;
-          animation: blob-float 22s ease-in-out infinite reverse;
+
         }
         @keyframes blob-float {
           0%,100% { transform: translate3d(0,0,0) scale(1); }
@@ -71,7 +71,7 @@
           width: 320px; height: 320px;
           top: 45%; left: 50%;
           background: radial-gradient(circle, rgba(251,191,36,0.1) 0%, transparent 65%);
-          animation: svc-orb-float 22s ease-in-out infinite 2s;
+
         }
 
         /* ── decorative circles ── */
@@ -105,8 +105,8 @@
         /* Header */
         .svc-header {
           text-align: center; margin-bottom: 3.75rem;
-          opacity: 0; transform: translateY(28px);
-          transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+          opacity: 0; transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
         }
         .svc-header.hdr-in { opacity: 1; transform: none; }
 
@@ -121,7 +121,7 @@
         }
         .badge-pulse {
           width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-          animation: badge-pulse 2.4s ease infinite;
+
         }
         @keyframes badge-pulse {
           0%   { box-shadow: 0 0 0 0 rgba(40,133,239,0.5); }
@@ -153,8 +153,8 @@
         .grid-preview, .grid-full { grid-template-columns: repeat(3, 1fr); }
 
         .svc-card-shell {
-          opacity: 0; transform: translateY(46px) scale(0.965);
-          transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+          opacity: 0; transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
           will-change: transform, opacity;
           perspective: 1200px;
         }
@@ -289,8 +289,8 @@
 
         /* Section CTA */
         .svc-cta-wrap {
-          text-align: center; opacity: 0; transform: translateY(18px);
-          transition: opacity 0.7s ease 0.35s, transform 0.7s ease 0.35s;
+          text-align: center; opacity: 0; transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.14s, transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.14s;
         }
         .svc-cta-wrap.hdr-in { opacity: 1; transform: none; }
 

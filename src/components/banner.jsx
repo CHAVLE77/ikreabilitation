@@ -1,3 +1,4 @@
+import { BOOKING_HASH, openBooking } from "../booking";
 import { useEffect, useRef, useState } from "react";
 import '../banner.css'
 export default function Banner() {
@@ -59,7 +60,7 @@ export default function Banner() {
 
             {/* buttons */}
             <div className={`cta-btns ${visible ? "cta-btns--in" : ""}`}>
-              <a href="#contact" className="cta-btn-primary">
+              <a href={BOOKING_HASH} className="cta-btn-primary" onClick={(e) => { e.preventDefault(); openBooking(); }}>
                 ჩაეწერე კონსულტაციაზე
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

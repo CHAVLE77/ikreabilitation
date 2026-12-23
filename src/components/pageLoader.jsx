@@ -1,30 +1,24 @@
+import { BOOKING_HASH, openBooking } from "../booking";
 import { useEffect, useState } from "react";
 import logo from "/public/ikr.webp"; // ← ლოგოს გზა შეასწორე შენი პროექტის მიხედვით
 
 /**
- * PageLoader — საიტის გახსნისას ლოგოს zoom ანიმაცია (მხოლოდ მთავარ გვერდზე).
+ * PageLoader — საიტის გახსნისას ლოგოს zoom ანიმაცია (ყველა გვერდზე, /admin-ის გარდა).
  * თეთრი ეკრანი თავიდანვე სრულად ფარავს საიტს, ლოგო შიგნიდან იზრდება (scale),
- * პროგრესის ხაზი ივსება, შემდეგ ლოგო ოდნავ იზრდება და ეკრანი ქრება. ~1.8 წამი.
+ * პროგრესის ხაზი ივსება, შემდეგ ლოგო ოდნავ იზრდება და ეკრანი ქრება. ~2.6 წამი.
  */
 
-const DURATION = 900; // ms — შეგიძლია შეცვალო
+const DURATION = 2600; // ms — მთლიანი ხანგრძლივობა
 
 const BLUE = "#0B5CC6";
 const YELLOW = "#FFC629";
 
 export default function PageLoader() {
-  // მხოლოდ საიტის გახსნისას და მხოლოდ მთავარ გვერდზე
-  // მხოლოდ სესიის პირველ ვიზიტზე; reduced-motion-ის დროს საერთოდ არა
+  // ყოველ ჩატვირთვა-განახლებაზე ერთხელ; კომპონენტი App-ში ერთხელ იტვირთება, ამიტომ
+  // საიტის შიგნით გადასვლისას აღარ მეორდება. reduced-motion-ის დროს საერთოდ არა.
   const [active, setActive] = useState(() => {
-    if (window.location.pathname !== "/") return false;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
-    try {
-      if (sessionStorage.getItem("ikr-loader-shown")) return false;
-      sessionStorage.setItem("ikr-loader-shown", "1");
-    } catch {
-      /* sessionStorage მიუწვდომელია */
-    }
-    return true;
+    if (window.location.pathname.startsWith("/admin")) return false;
+    return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   });
 
   // სანამ ლოადერი ჩანს, სქროლს ვბლოკავთ და თავში ვაჩერებთ
@@ -36,6 +30,8 @@ export default function PageLoader() {
     return () => {
       document.body.style.overflow = prev;
       window.scrollTo(0, 0);
+      // პირდაპირი ბმული /contact#booking: ლოადერის შემდეგ ფორმასთან ვბრუნდებით
+      if (window.location.hash === BOOKING_HASH) openBooking();
     };
   }, [active]);
 
@@ -107,7 +103,7 @@ const css = `
   border-radius: 50%;
   background: radial-gradient(circle, ${YELLOW}40 0%, ${BLUE}14 45%, transparent 70%);
   opacity: 0;
-  animation: pl-glow 1100ms 100ms cubic-bezier(.16, 1, .3, 1) both;
+  animation: pl-glow 1900ms 150ms cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .pl-logo {
@@ -120,7 +116,7 @@ const css = `
   transform: scale(.55);
   filter: blur(8px);
   will-change: transform, opacity, filter;
-  animation: pl-zoom 800ms 120ms cubic-bezier(.16, 1, .3, 1) both;
+  animation: pl-zoom 1400ms 150ms cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .pl-track {
@@ -132,7 +128,7 @@ const css = `
   background: ${BLUE}1A;
   overflow: hidden;
   opacity: 0;
-  animation: pl-fade 300ms 450ms ease-out both;
+  animation: pl-fade 400ms 600ms ease-out both;
 }
 .pl-fill {
   height: 100%;
@@ -141,17 +137,17 @@ const css = `
   background: linear-gradient(90deg, ${BLUE}, ${YELLOW});
   transform-origin: left center;
   transform: scaleX(0);
-  animation: pl-fill 800ms 450ms cubic-bezier(.45, 0, .2, 1) both;
+  animation: pl-fill 1500ms 600ms cubic-bezier(.45, 0, .2, 1) both;
 }
 
 /* ეკრანი თავიდან სრულად ფარავს საიტს, ბოლოს ქრება */
 @keyframes pl-overlay {
-  0%, 74% { opacity: 1; }
+  0%, 82% { opacity: 1; }
   100%    { opacity: 0; }
 }
 /* ბოლოს ლოგო ოდნავ იზრდება და ქრება */
 @keyframes pl-exit {
-  0%, 72% { opacity: 1; transform: scale(1); }
+  0%, 81% { opacity: 1; transform: scale(1); }
   100%    { opacity: 0; transform: scale(1.18); }
 }
 /* შესვლა — ლოგო შიგნიდან იზრდება */

@@ -1,6 +1,7 @@
+import { BOOKING_PATH } from "../booking";
 import { useState, useEffect } from 'react';
 import { Phone } from 'lucide-react';
-import { useNavigate, useLocation } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import '../navbar.css'
 const navLinks = [
   { label: 'მთავარი', href: '/' },
@@ -13,32 +14,17 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled,  setScrolled]  = useState(false);
   const [menuOpen,  setMenuOpen]  = useState(false);
-  const [active,    setActive]    = useState('/');
 
-  const navigate = useNavigate()
-  const location = useLocation()
+  const { pathname: active } = useLocation()
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 60);
-      const y = window.scrollY + 100;
-      for (const { href } of navLinks) {
-        if (!href.startsWith("#")) continue;
-        const el = document.getElementById(href.slice(1));
-        if (el && y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) {
-          setActive(href);
-          break;
-        }
-      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    setActive(location.pathname);
-  }, [location.pathname]);
 
   useEffect(() => {
     const onResize = () => { if (window.innerWidth >= 1024) setMenuOpen(false); };
@@ -51,31 +37,7 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const handleNav = (href) => {
-    setActive(href);
-    setMenuOpen(false);
-
-    if (href === "/" || href === "/about" || href === "/services" || href === "/team" || href === "/gallery" || href === "/contact") {
-      navigate(href)
-      return
-    }
-
-    if (location.pathname !== "/") {
-      navigate("/")
-      setTimeout(() => {
-        const el = document.querySelector(href);
-        if (!el) return;
-        const offset = document.querySelector('header')?.offsetHeight ?? 80;
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - offset, behavior: 'smooth' });
-      }, 100)
-      return
-    }
-
-    const el = document.querySelector(href);
-    if (!el) return;
-    const offset = document.querySelector('header')?.offsetHeight ?? 80;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - offset, behavior: 'smooth' });
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <>
@@ -85,9 +47,10 @@ export default function Navbar() {
         <div className="nb-inner">
 
           {/* ── Logo — hidden on mobile when menu open ── */}
-          <button
+          <Link
+            to="/"
             className="nb-logo"
-            onClick={() => handleNav('/')}
+            onClick={closeMenu}
             aria-label="მთავარ გვერდზე გადასვლა"
             style={{ visibility: menuOpen ? 'hidden' : 'visible', pointerEvents: menuOpen ? 'none' : 'auto' }}
           >
@@ -99,7 +62,7 @@ export default function Navbar() {
               <span className="nb-logo-name">ირმა ხვიჩიას</span>
               <span className="nb-logo-sub">რეაბილიტაციის ცენტრი</span>
             </div>
-          </button>
+          </Link>
 
           {/* ── Desktop nav — hidden on mobile when menu open ── */}
           <nav
@@ -108,28 +71,31 @@ export default function Navbar() {
             style={{ visibility: menuOpen ? 'hidden' : 'visible' }}
           >
             {navLinks.map(({ href, label }) => (
-              <button
+              <Link
                 key={href}
-                onClick={() => handleNav(href)}
+                to={href}
+                onClick={closeMenu}
+                aria-current={active === href ? 'page' : undefined}
                 className={`nb-link ${active === href ? 'nb-link--active' : ''}`}
               >
                 {label}
                 <span className="nb-link-bar" aria-hidden="true" />
-              </button>
+              </Link>
             ))}
           </nav>
 
           {/* ── Desktop CTA — hidden on mobile when menu open ── */}
-          <button
+          <Link
+            to={BOOKING_PATH}
             className="nb-cta"
-            onClick={() => handleNav('/contact')}
+            onClick={closeMenu}
             style={{ visibility: menuOpen ? 'hidden' : 'visible', pointerEvents: menuOpen ? 'none' : 'auto' }}
           >
             <span className="nb-cta-glow" aria-hidden="true" />
             <Phone size={13} className="nb-cta-icon" strokeWidth={2.5} />
             <span className="nb-cta-full">ჩაეწერე კონსულტაციაზე</span>
             <span className="nb-cta-short">ჩაეწერე</span>
-          </button>
+          </Link>
 
           {/* ── Hamburger — always visible on mobile ── */}
           <button
@@ -177,23 +143,25 @@ export default function Navbar() {
           <div className="nb-mobile-divider" />
 
           {navLinks.map(({ href, label }, i) => (
-            <button
+            <Link
               key={href}
-              onClick={() => handleNav(href)}
+              to={href}
+              onClick={closeMenu}
+              aria-current={active === href ? 'page' : undefined}
               className={`nb-mobile-link ${active === href ? 'nb-mobile-link--active' : ''}`}
               style={{ '--i': i }}
             >
               <span className={`nb-mobile-pip ${active === href ? 'nb-mobile-pip--active' : ''}`} />
               <span>{label}</span>
               {active === href && <span className="nb-mobile-tick">✓</span>}
-            </button>
+            </Link>
           ))}
 
           <div className="nb-mobile-footer">
-            <button className="nb-mobile-cta" onClick={() => handleNav('/contact')}>
+            <Link to={BOOKING_PATH} className="nb-mobile-cta" onClick={closeMenu}>
               <Phone size={14} strokeWidth={2.5} />
               ჩაეწერე კონსულტაციაზე
-            </button>
+            </Link>
             <p className="nb-mobile-note">გამოცდილი სპეციალისტები · ინდივიდუალური მიდგომა</p>
           </div>
         </nav>

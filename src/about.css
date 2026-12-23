@@ -56,7 +56,7 @@
     top: -180px;
     right: -100px;
     background: radial-gradient(circle, rgba(40, 133, 239, 0.18) 0%, rgba(40, 133, 239, 0.06) 50%, transparent 70%);
-    animation: about-orb-drift 20s ease-in-out infinite;
+
   }
 
   .about-orb-2 {
@@ -65,7 +65,7 @@
     bottom: -120px;
     left: -80px;
     background: radial-gradient(circle, rgba(43, 74, 138, 0.15) 0%, rgba(27, 42, 74, 0.05) 50%, transparent 70%);
-    animation: about-orb-drift 24s ease-in-out infinite reverse;
+
   }
 
   .about-orb-3 {
@@ -74,7 +74,7 @@
     top: 40%;
     left: 55%;
     background: radial-gradient(circle, rgba(251, 191, 36, 0.12) 0%, transparent 65%);
-    animation: about-orb-drift 18s ease-in-out infinite 3s;
+
   }
 
   @keyframes about-orb-drift {
@@ -399,12 +399,12 @@
   }
 
   @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(28px); }
+    from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes fadeScale {
-    from { opacity: 0; transform: scale(0.94); }
+    from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: scale(1); }
   }
 
@@ -416,17 +416,17 @@
   .about-section:not(.in-view) .about-cta,
   .about-section:not(.in-view) .about-images {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(10px);
   }
 
   .about-section.in-view .about-images {
-    animation: fadeScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fadeScale 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .about-section.in-view .about-label { animation: fadeSlideUp 0.6s ease both 0.1s; }
-  .about-section.in-view .about-title { animation: fadeSlideUp 0.7s ease both 0.2s; }
-  .about-section.in-view .about-description { animation: fadeSlideUp 0.7s ease both 0.35s; }
-  .about-section.in-view .about-list { animation: fadeSlideUp 0.7s ease both 0.5s; }
-  .about-section.in-view .about-cta { animation: fadeSlideUp 0.7s ease both 0.65s; }
+  .about-section.in-view .about-title { animation: fadeSlideUp 0.5s ease both 0.05s; }
+  .about-section.in-view .about-description { animation: fadeSlideUp 0.5s ease both 0.1s; }
+  .about-section.in-view .about-list { animation: fadeSlideUp 0.5s ease both 0.15s; }
+  .about-section.in-view .about-cta { animation: fadeSlideUp 0.5s ease both 0.2s; }
 
   /* Tablet */
   @media (max-width: 1024px) {

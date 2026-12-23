@@ -1,4 +1,7 @@
+import { BOOKING_PATH } from "../booking";
+import { Link, useNavigate } from "react-router-dom";
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import TeamPhoto from "../components/teamPhoto";
 
 /* ───────────── Hooks ───────────── */
 function useIsMobile(breakpoint = 1024) {
@@ -121,7 +124,7 @@ const teamData = [
     certs: ["გენერალური დირექტორი"],
     bio: "გენერალური დირექტორი.",
     fullBio: "Ჯილდა ბლადაძე არის ირმა ხვიჩიას რეაბილიტაციის ცენტრის გენერალური დირექტორი. ის ხელმძღვანელობს ცენტრის სტრატეგიულ განვითარებას, უზრუნველყოფს სერვისების მაღალ ხარისხს და ქმნის ინოვაციურ გარემოს, სადაც ყველა პაციენტი იღებს ინდივიდუალურ და პროფესიონალურ მხარდაჭერას.",
-    image: "/team1.webp",
+    image: "/team/jilda-bladadze.webp",
     accent: "#3A7BD5",
     accentRgb: "58,123,213",
     rating: 5.0,
@@ -136,7 +139,7 @@ const teamData = [
     certs: ["ნევროლოგიის სერტიფიკატი", "ბავშვთა ნევროლოგიის ტრენინგი", "EEG დიაგნოსტიკა"],
     bio: "ხელმძღვანელობს ცენტრის კლინიკურ საქმიანობას.",
     fullBio: "ირმა ხვიჩია არის ცენტრის დამფუძნებელი და წამყვანი ნევროლოგი. 21 წლიანი გამოცდილებით, ის ხელმძღვანელობს კლინიკურ საქმიანობას და ჩართულია ბავშვთა ნევროლოგიურ შეფასებასა და მკურნალობაში. მისი მიდგომა ეფუძნება ინდივიდუალურობას და თანამედროვე დიაგნოსტიკურ მეთოდებს.",
-    image: "/team1.webp",
+    image: "/team/team-director.webp",
     accent: "#1B6FD4",
     accentRgb: "27,111,212",
     rating: 5.0,
@@ -151,7 +154,7 @@ const teamData = [
     certs: ["ADOS-2", "ABA ტრენინგი", "კოგნიტურ–ბიჰევიორული თერაპია"],
     bio: "ახორციელებს ფსიქოლოგიურ შეფასებასა და თერაპიულ მხარდაჭერას.",
     fullBio: "ნანა დიდმანიძე არის კლინიკური ფსიქოლოგი, რომელსაც აქვს მრავალწლიანი გამოცდილება ბავშვთა და მოზრდილთა ფსიქოლოგიური შეფასებისა და თერაპიის სფეროში. მუშაობს აუტიზმის სპექტრის მქონე ბავშვებთან, განვითარების დარღვევების მქონე პირებთან. იყენებს ქცევის თერაპიის, კოგნიტურ–ბიჰევიორული და ფსიქოკორექციული მიდგომების მეთოდებს.",
-    image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/nana-didmanidze.webp",
     accent: "#1D4ED8",
     accentRgb: "29,78,216",
     rating: 5.0,
@@ -166,7 +169,7 @@ const teamData = [
     certs: ["სპეც. განათლების სახელმწ. ლიც.", "TEACCH მეთოდი", "ინკლუზიური განათლება"],
     bio: "მუშაობს პაციენტების ფსიქო-ემოციურ მხარდაჭერაზე.",
     fullBio: "საბრი ბრუნჯაძე არის ფსიქოლოგი, რომელიც ყოველ ბავშვს სასწავლო გზას ინდივიდუალურად უნიშნავს. 11 წლიანი გამოცდილებით, ის თვლის რომ განსხვავება არ არის დაბრკოლება - არამედ ნიჭი. TEACCH და ინკლუზიური განათლება მისი მთავარი სტრატეგიაა.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/sabri-brunjadze.webp",
     accent: "#1565C0",
     accentRgb: "21,101,192",
     rating: 5.0,
@@ -181,24 +184,9 @@ const teamData = [
     certs: ["MT-BC სერტიფიკატი", "Nordoff-Robbins", "ნეირომუსიკოლოგია"],
     bio: "ჩართულია ინდივიდუალური და ჯგუფური ფსიქოლოგიური მუშაობის პროცესში.",
     fullBio: "ირმა ვერულიძე არის ფსიქოლოგი, რომელიც მუსიკას სამკურნალოდ იყენებს. 5 წლიანი გამოცდილებით, რიტმი, მელოდია და ჰარმონია მის ხელში ბავშვის გულის გასაღებია. Nordoff-Robbins მეთოდი მისი ძირითადი პრაქტიკაა.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/irma-verulidze.webp",
     accent: "#1976D2",
     accentRgb: "25,118,210",
-    rating: 5.0,
-    specialty: "ფსიქოლოგი",
-    category: "ფსიქოლოგია",
-  },
-  {
-    id: 9,
-    name: "ანა ფოთელიძე",
-    role: "ფსიქოლოგი",
-    experience: "14 წელი",
-    certs: ["ნეიროფსიქოლ. სახელმწ. ლიც.", "NEPSY-II", "კოგნიტური შეფასება"],
-    bio: "უზრუნველყოფს ფსიქოლოგიურ კონსულტაციასა და მხარდაჭერას.",
-    fullBio: "ანა ფოთელიძე არის ფსიქოლოგი, რომელიც ბავშვის ტვინის შესაძლებლობებს ავლენს. 14 წლიანი გამოცდილებით, მისი შეფასებები გზამკვლევია ოჯახებისთვის, სკოლებისთვის და მთელი სამკურნალო გუნდისთვის. NEPSY-II კომპლექსური შეფასება მისი სიძლიერეა.",
-    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&h=700&fit=crop&crop=faces&auto=format",
-    accent: "#0D47A1",
-    accentRgb: "13,71,161",
     rating: 5.0,
     specialty: "ფსიქოლოგი",
     category: "ფსიქოლოგია",
@@ -211,7 +199,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "მუშაობს პაციენტების ფსიქო-ემოციური მდგომარეობის გაუმჯობესებაზე.",
     fullBio: "ნინო კილასონია არის ფსიქოლოგი, რომელიც პირველ წლებს ყველაზე მნიშვნელოვნად თვლის. 8 წლიანი გამოცდილებით, ის ოჯახებს ეხმარება ადრეულ ეტაპზე - სწრაფად, სიყვარულით, ეფექტურად. ESDM და DIR/Floortime მეთოდები მისი სპეციალობაა.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/nino-kilasonia.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -226,7 +214,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "ჩართულია თერაპიულ პროცესებში.",
     fullBio: "რიტა სურმანიძე არის ფსიქოლოგი, რომელიც სპეციალიზირებულია ბავშვთა ფსიქოლოგიური მხარდაჭერის სფეროში. იგი მუშაობს თერაპიული პროცესების მართვაზე, ატარებს ინდივიდუალური და ჯგუფური თერაპიის სეანსებს.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/rita-surmanidze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -235,13 +223,13 @@ const teamData = [
   },
   {
     id: 12,
-    name: "რუსუდან კაჭხმაძე",
+    name: "რუსუდან კაჭახმაძე",
     role: "ფსიქოლოგი",
     experience: "8 წელი",
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "უზრუნველყოფს ფსიქოლოგიურ მხარდაჭერას.",
-    fullBio: "რუსუდან კაჭხმაძე არის ფსიქოლოგი, რომელიც უზრუნველყოფს ბავშვებისა და მოზარდების ფსიქოლოგიურ მხარდაჭერას. იგი მუშაობს ემოციური და ქცევითი სირთულეების მართვაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    fullBio: "რუსუდან კაჭახმაძე არის ფსიქოლოგი, რომელიც უზრუნველყოფს ბავშვებისა და მოზარდების ფსიქოლოგიურ მხარდაჭერას. იგი მუშაობს ემოციური და ქცევითი სირთულეების მართვაზე.",
+    image: "/team/rusudan-kachkhmadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -256,7 +244,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "მუშაობს პაციენტების ფსიქოლოგიურ შეფასებასა და მხარდაჭერაზე.",
     fullBio: "გიორგი წილოსანი არის ფსიქოლოგი, რომელიც სპეციალიზირებულია ფსიქოლოგიური შეფასებისა და მხარდაჭერის მიმართულებით. იგი მუშაობს ბავშვებისა და მოზარდების ფსიქო-ემოციური მდგომარეობის გაუმჯობესებაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/giorgi-tsilosani.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -271,7 +259,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "მუშაობს მეტყველების განვითარებისა და თერაპიის მიმართულებით.",
     fullBio: "ირმა ბლადაძე არის ლოგოპედი, რომელიც მუშაობს მეტყველების განვითარებისა და თერაპიის მიმართულებით. იგი ეხმარება ბავშვებს კომუნიკაციის უნარების განვითარებაში.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/irma-bladadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -286,7 +274,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "უზრუნველყოფს მეტყველების თერაპიულ მომსახურებას.",
     fullBio: "მარი ვასაძე არის ლოგოპედი, რომელიც უზრუნველყოფს მეტყველების თერაპიულ მომსახურებას. იგი მუშაობს მეტყველების დარღვევების კორექციაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/mari-vasadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -301,7 +289,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "მუშაობს კომუნიკაციური უნარების განვითარებაზე.",
     fullBio: "ლია მახაჭაძე არის ლოგოპედი, რომელიც მუშაობს კომუნიკაციური უნარების განვითარებაზე. იგი ატარებს ინდივიდუალურ თერაპიას ბავშვებთან.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/lia-makhachadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -316,7 +304,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "ჩართულია მეტყველების თერაპიის პროცესში.",
     fullBio: "ინგა ჩხაიძე არის ლოგოპედი, რომელიც ჩართულია მეტყველების თერაპიის პროცესში. იგი მუშაობს მეტყველების განვითარების ხელშეწყობაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/inga-chkhaidze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -325,13 +313,13 @@ const teamData = [
   },
   {
     id: 18,
-    name: "ცურა ცხადაძე",
+    name: "ცირა ცხადაძე",
     role: "ლოგოპედი",
     experience: "8 წელი",
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "მუშაობს მეტყველების დარღვევების კორექციაზე.",
-    fullBio: "ცურა ცხადაძე არის ლოგოპედი, რომელიც მუშაობს მეტყველების დარღვევების კორექციაზე. იგი იყენებს თანამედროვე მეთოდებს ბავშვების მეტყველების უნარების გასავითარებლად.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    fullBio: "ცირა ცხადაძე არის ლოგოპედი, რომელიც მუშაობს მეტყველების დარღვევების კორექციაზე. იგი იყენებს თანამედროვე მეთოდებს ბავშვების მეტყველების უნარების გასავითარებლად.",
+    image: "/team/tsura-tskhadadze-coat.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -346,7 +334,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "უზრუნველყოფს მეტყველების თერაპიას.",
     fullBio: "ლეილა ღოღობერიძე არის ფიზიკური თერაპევტი, რომელიც უზრუნველყოფს პაციენტების რეაბილიტაციას. იგი მუშაობს მოტორული ფუნქციების გაუმჯობესებაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/leila-ghoghoberidze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -361,7 +349,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "ჩართულია მეტყველების თერაპიის პროცესში.",
     fullBio: "სოფო გოგუაძე არის აუტიზმის პროგრამის სუპერვიზორი და ადრეული განვითარების პროგრამის წამყვანი სპეციალისტი. 8 წლიანი გამოცდილებით, იგი ეხმარება ბავშვებს მეტყველებისა და კომუნიკაციის უნარების განვითარებაში.",
-    image: "/log7.webp",
+    image: "/team/sopo-goguadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -376,7 +364,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "ჩართულია რეაბილიტაციის პროცესში.",
     fullBio: "ჭაბუკი მელქაძე არის ფიზიკური თერაპევტი, რომელიც ჩართულია რეაბილიტაციის პროცესში. იგი მუშაობს პაციენტების ფიზიკური მდგომარეობის გაუმჯობესებაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/chabuki-melkadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -391,7 +379,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "უზრუნველყოფს ფიზიკურ თერაპიას.",
     fullBio: "მთვარე ჩიტიძე არის ფიზიკური თერაპევტი, რომელიც უზრუნველყოფს ფიზიკურ თერაპიას. იგი მუშაობს პაციენტების მოტორული ფუნქციების გაუმჯობესებაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/mtvare-chitidze-coat.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -406,7 +394,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "მუშაობს მოტორული უნარების განვითარებაზე.",
     fullBio: "იზა ჯინჭარაძე არის ფიზიკური თერაპევტი, რომელიც მუშაობს მოტორული უნარების განვითარებაზე. იგი სპეციალიზირებულია ბავშვთა ფიზიკურ რეაბილიტაციაში.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/iza-jincharadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -421,7 +409,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "უზრუნველყოფს ფიზიკურ თერაპიას.",
     fullBio: "ეკა იაკობაძე არის ფიზიკური თერაპევტი, რომელიც უზრუნველყოფს პაციენტების რეაბილიტაციას. იგი მუშაობს სხვადასხვა ასაკის პაციენტების ფიზიკური მდგომარეობის გაუმჯობესებაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/eka-iakobadze.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -436,7 +424,7 @@ const teamData = [
     certs: ["ESDM სერტიფიკატი", "DIR/Floortime", "0-3 სპეციალიზაცია"],
     bio: "უზრუნველყოფს ფიზიკურ თერაპიას.",
     fullBio: "ინგა ბაიდოშვილი არის ფიზიკური თერაპევტი, რომელსაც აქვს მრავალწლიანი პრაქტიკული გამოცდილება ბავშვებისა და ზრდასრულების რეაბილიტაციის მიმართულებით. ის სპეციალიზებულია მასაჟსა და ფიზიკურ თერაპიაში და აქტიურად მუშაობს პაციენტების ფუნქციური აღდგენისა და მოძრაობითი უნარების გაუმჯობესებაზე.",
-    image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/inga-baidoshvili.webp",
     accent: "#1A5FA8",
     accentRgb: "26,95,168",
     rating: 5.0,
@@ -459,7 +447,7 @@ const visitingSpecialists = [
       "განვითარების დარღვევების შეფასება",
       "ინდივიდუალური კონსულტაციები",
     ],
-    image: "team2.webp",
+    image: "/team/gia-melikishvili.webp",
     accent: "#2B4A8A",
     accentRgb: "43,74,138",
     fullBio: "გია მელიქიშვილი არის გამოცდილი ბავშვთა ნევროლოგი და ეპილეფტოლოგი, რომელიც უზრუნველყოფს ბავშვებში ნევროლოგიური დარღვევების დიაგნოსტიკასა და მართვას. 10 წლიანი გამოცდილებით, ის მუშაობს ეპილეფსიის სხვადასხვა ფორმის დიაგნოსტიკასა და მკურნალობაზე. მისი მიმართულებები მოიცავს EEG კვლევების შეფასებას, კრუნჩხვითი ეპიზოდების მართვას და თანამედროვე თერაპიული მიდგომების გამოყენებას.",
@@ -476,7 +464,7 @@ const visitingSpecialists = [
       "ადაპტაციური ტექნიკების დამუშავება",
       "ინდივიდუალურად მორგებული თერაპია",
     ],
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/nazibrola-kajaia-coat.webp",
     accent: "#1D4ED8",
     accentRgb: "29,78,216",
     fullBio: "ნაზიბროლა ქაჯაია არის გამოცდილი ოკუპაციური თერაპევტი, რომელიც სპეციალიზირებულია ბავშვების ყოველდღიური აქტივობების უნარების განვითარებაში. ის მუშაობს ბავშვებთან, რომლებსაც აქვთ მოტორული, სენსორული ან კოგნიტური სირთულეები. მისი მიდგომა ეფუძნება ინდივიდუალურად მორგებულ თერაპიულ გეგმებს.",
@@ -493,7 +481,7 @@ const visitingSpecialists = [
       "ქირურგიული მკურნალობა",
       "პაციენტის უსაფრთხოების უზრუნველყოფა",
     ],
-    image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&h=700&fit=crop&crop=faces&auto=format",
+    image: "/team/khatia-tsintsqiladze.webp",
     accent: "#1565C0",
     accentRgb: "21,101,192",
     fullBio: "ხატია ცინცქილაძე არის სპეციალიზირებული ბავშვთა ნეიროქირურგი, რომელიც ფოკუსირებულია ბავშვების ნევროლოგიური და ნეიროქირურგიული მდგომარეობების დიაგნოსტიკასა და მკურნალობაზე. ის იყენებს თანამედროვე დიაგნოსტიკურ და ქირურგიულ მეთოდებს.",
@@ -510,7 +498,7 @@ const visitingSpecialists = [
       "რეაბილიტაციის დაგეგმვა",
       "კონსულტაციები",
     ],
-    image: "team3.webp",
+    image: "/team/levan-chikvatia.webp",
     accent: "#1E5FAF",
     accentRgb: "30,95,175",
     fullBio: "ლევან ჩიკვატია არის წამყვანი ორთოპედ-ტრავმატოლოგი, ქირურგი, მედიცინის დოქტორი და პროფესორი, რომელიც უზრუნველყოფს ბავშვებისა და მოზრდილების ორთოპედიული და ტრავმატოლოგიური პრობლემების კომპლექსურ მკურნალობას. 6 წლიანი გამოცდილებით, ის მუშაობს ტრავმების, ხერხემლისა და სახსრების პრობლემების შეფასებასა და მკურნალობაზე.",
@@ -533,6 +521,7 @@ function RatingStars({ rating }) {
 
 // ── Profile Modal ──────────────────────────────────────────────────────────
 function ProfileModal({ person, onClose  }) {
+  const navigate = useNavigate();
   const [mounted, setMounted] = useState(false);
   const isMobile = useIsMobile(768);
 
@@ -579,7 +568,7 @@ function ProfileModal({ person, onClose  }) {
           overflow:"hidden",
           display:"flex",
           flexDirection: isMobile ? "column" : "row",
-          maxWidth: isMobile ? 420 : 820,
+          maxWidth: isMobile ? 420 : 880,
           width:"100%",
           maxHeight: isMobile ? "88vh" : "90vh",
           boxShadow: `0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(${person.accentRgb},0.12)`,
@@ -608,14 +597,15 @@ function ProfileModal({ person, onClose  }) {
         ><CloseIcon /></button>
 
         <div style={{
-          width: isMobile ? "100%" : 280,
-          height: isMobile ? 320 : "auto",
+          width: isMobile ? "100%" : 360,
+          height: isMobile ? "min(420px, 55vh)" : "auto",
+          minHeight: isMobile ? 0 : 450,
           flexShrink:0,
           position:"relative",
           overflow:"hidden",
           background:"#030D1A",
         }}>
-          <img
+          <TeamPhoto
             loading="eager"
             src={person.image}
             alt={person.name}
@@ -623,8 +613,8 @@ function ProfileModal({ person, onClose  }) {
               width:"100%",
               height:"100%",
               objectFit:"cover",
-              objectPosition:"center 20%",
-              filter:"brightness(0.7) saturate(0.85)",
+              objectPosition:"center top",
+              filter:"brightness(0.95) saturate(0.95)",
               display:"block",
               animation: mounted ? "modal-img-in 1.2s cubic-bezier(0.22,1,0.36,1) both" : "none",
             }}
@@ -693,7 +683,7 @@ function ProfileModal({ person, onClose  }) {
           </div>
         </div>
 
-        <div style={{
+        <div className="blue-scroll" style={{
           flex:1,
           padding: isMobile ? "1.5rem 1.25rem" : "2rem 1.8rem",
           position:"relative",
@@ -806,7 +796,7 @@ function ProfileModal({ person, onClose  }) {
             }}
             onClick={() => {
               sessionStorage.setItem("selectedSpecialist", person.name);
-              window.location.href = "/contact";
+              navigate(BOOKING_PATH);
               onClose();
             }}
             onMouseEnter={e => { e.currentTarget.style.filter = "brightness(1.15)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
@@ -888,11 +878,11 @@ function TeamCard({ person, idx, onOpenModal  }) {
           opacity: hovered ? 1 : 0, transition:"opacity 0.4s ease"
         }} />
 
-        <div style={{ position:"relative", height:240, overflow:"hidden", zIndex:1 }}>
-          <img src={person.image} alt={person.name} loading="lazy" style={{
-            width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 10%", display:"block",
+        <div style={{ position:"relative", aspectRatio:"4 / 5", overflow:"hidden", zIndex:1 }}>
+          <TeamPhoto src={person.image} alt={person.name} loading="lazy" style={{
+            width:"100%", height:"100%", objectFit:"cover", objectPosition:"center top", display:"block",
             transition:"transform 0.7s cubic-bezier(0.22,1,0.36,1), filter 0.5s ease",
-            filter: hovered ? "saturate(0.95) brightness(0.98)" : "saturate(0.65) brightness(0.7)",
+            filter: hovered ? "saturate(1) brightness(1)" : "saturate(0.92) brightness(0.92)",
             transform: hovered ? "scale(1.07)" : "scale(1)",
           }} />
           <div style={{
@@ -1015,6 +1005,7 @@ function TeamCard({ person, idx, onOpenModal  }) {
 // NOTE: scroll-in entrance animation removed — cards render immediately in
 // their final position (no IntersectionObserver / opacity-transform delay).
 function VisitingSpecialistCard({ person, idx, onOpenModal }) {
+  const navigate = useNavigate();
   const isMobile = useIsMobile(1024);
   const [hovered, setHovered] = useState(false);
 
@@ -1053,11 +1044,11 @@ function VisitingSpecialistCard({ person, idx, onOpenModal }) {
           მოწვეული
         </div>
 
-        <div style={{ position:"relative", height:200, overflow:"hidden", zIndex:1 }}>
-          <img src={person.image} alt={person.name} loading="lazy" style={{
-            width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 10%", display:"block",
+        <div style={{ position:"relative", aspectRatio:"4 / 5", overflow:"hidden", zIndex:1 }}>
+          <TeamPhoto src={person.image} alt={person.name} loading="lazy" style={{
+            width:"100%", height:"100%", objectFit:"cover", objectPosition:"center top", display:"block",
             transition:"transform 0.7s cubic-bezier(0.22,1,0.36,1), filter 0.5s ease",
-            filter: hovered ? "saturate(0.95) brightness(0.98)" : "saturate(0.6) brightness(0.65)",
+            filter: hovered ? "saturate(1) brightness(1)" : "saturate(0.92) brightness(0.9)",
             transform: hovered ? "scale(1.07)" : "scale(1)",
           }} />
           <div style={{
@@ -1109,7 +1100,7 @@ function VisitingSpecialistCard({ person, idx, onOpenModal }) {
             <button
               onClick={() => {
                 sessionStorage.setItem("selectedSpecialist", person.name);
-                window.location.href = "/contact";
+                navigate(BOOKING_PATH);
               }}
               style={{
                 width:38, height:38, flexShrink:0,
@@ -1168,8 +1159,8 @@ export default function App() {
 
         .tp-anim {
           opacity: 0;
-          transform: translateY(26px);
-          transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
         }
         .alink{
           text-decoration:none;
@@ -1195,7 +1186,7 @@ export default function App() {
         .badge-pulse {
           width:6px; height:6px; border-radius:50%;
           background:#FBBF24;
-          animation: bpulse 2.2s ease infinite;
+
         }
         @keyframes bpulse {
           0%,100% { opacity:1; transform:scale(1); box-shadow: 0 0 0 0 rgba(251,191,36,0.5); }
@@ -1267,7 +1258,6 @@ export default function App() {
             width:o.w, height:o.h, top:o.top, left:o.left, right:o.right, bottom:o.bottom,
             background:`radial-gradient(circle, rgba(${o.color},0.9) 0%, transparent 70%)`,
             filter:"blur(90px)", opacity:o.opacity,
-            animation:`orbf 14s ease-in-out ${o.delay} infinite`,
           }} />
         ))}
         <div style={{
@@ -1305,7 +1295,7 @@ export default function App() {
           </div>
 
           <h1 className={`tp-anim tp-h1 ${mounted ? "vis" : ""}`} style={{
-            transitionDelay: "0.2s",
+            transitionDelay: "0.1s",
             fontSize: "clamp(2.1rem, 5vw, 3.7rem)",
             fontWeight: 900,
             color: "#fff",
@@ -1333,7 +1323,7 @@ export default function App() {
               position: "relative",
               padding: "0 0.1em",
             }}>
-              გუნდი
+              გუნდი ბათუმში
             </span>
             <span style={{
               display: "inline-block",
@@ -1359,7 +1349,7 @@ export default function App() {
           </h1>
 
           <p className={`tp-anim ${mounted ? "vis" : ""}`} style={{
-            transitionDelay: "0.32s",
+            transitionDelay: "0.15s",
             fontSize: "clamp(0.87rem, 1.8vw, 1.02rem)",
             color: "rgba(255,255,255,0.5)",
             maxWidth: 560,
@@ -1370,7 +1360,7 @@ export default function App() {
           </p>
 
           <div className={`tp-anim tp-filters-wrap ${mounted ? "vis" : ""}`} style={{
-            transitionDelay: "0.54s",
+            transitionDelay: "0.2s",
             display: "flex",
             justifyContent: "center",
             flexWrap: "wrap",
@@ -1474,7 +1464,7 @@ export default function App() {
         </div>
 
         {/* ── CTA Banner ── */}
-        <div className={`tp-anim ${mounted ? "vis" : ""}`} style={{ transitionDelay:"0.8s" }}>
+        <div className={`tp-anim ${mounted ? "vis" : ""}`} style={{ transitionDelay:"0.2s" }}>
           <div className="cta-inner-wrap" style={{
             display:"flex",
             alignItems:"center",
@@ -1491,7 +1481,7 @@ export default function App() {
             <div style={{
               position:"absolute", inset:0,
               background:"linear-gradient(90deg, transparent, rgba(251,191,36,0.04), transparent)",
-              animation:"shimmer 4s ease infinite", pointerEvents:"none"
+              pointerEvents:"none"
             }} />
             <div style={{ position:"relative", zIndex:1 }}>
               <h3 style={{ fontSize:"1.3rem", fontWeight:900, color:"#fff", margin:"0 0 0.25rem", letterSpacing:"-0.02em" }}>
@@ -1501,7 +1491,7 @@ export default function App() {
                 ჩაეწერე კონსულტაციაზე დღესვე — ჩვენი გუნდი გელოდება.
               </p>
             </div>
-            <a href="/contact" className="cta-main-btn" style={{
+            <Link to={BOOKING_PATH} className="cta-main-btn" style={{
               display:"inline-flex", alignItems:"center", gap:"0.75rem",
               background:"linear-gradient(105deg, #0066CC, #004C99)",
               color:"#fff", border:"none",
@@ -1517,7 +1507,7 @@ export default function App() {
               onMouseLeave={e => { e.currentTarget.style.filter = ""; e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "0 6px 24px rgba(0,102,204,0.4)"; }}
             >
               კონსულტაციის ჩაწერა
-            </a>
+            </Link>
           </div>
         </div>
 

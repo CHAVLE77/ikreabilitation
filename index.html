@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>ირმა ხვიჩიას რეაბილიტაციის ცენტრი | პროფესიონალური რეაბილიტაცია</title>
+    <title>რეაბილიტაციის ცენტრი ბათუმში | ირმა ხვიჩიას ცენტრი</title>
     <meta
       name="description"
       content="ირმა ხვიჩიას რეაბილიტაციის ცენტრი — ინდივიდუალური რეაბილიტაციის პროგრამები გამოცდილი სპეციალისტების მეთვალყურეობით. დაგვიკავშირდით კონსულტაციისთვის."
@@ -51,19 +51,99 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "MedicalClinic",
-        "name": "ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-        "url": "https://ikrehabilitation.irmakhvichia.workers.dev/",
-        "logo": "https://ikrehabilitation.irmakhvichia.workers.dev/logo.webp",
-        "image": "https://ikrehabilitation.irmakhvichia.workers.dev/ikr.webp",
-        "email": "ikrehabilitation@gmail.com",
-        "telephone": "+995322423864",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "ექვთიმე თაყაიშვილის 58",
-          "addressCountry": "GE"
-        },
-        "sameAs": ["https://www.facebook.com/profile.php?id=100063818393741"]
+        "@graph": [
+          {
+            "@type": "MedicalClinic",
+            "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#batumi",
+            "name": "ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
+            "url": "https://ikrehabilitation.irmakhvichia.workers.dev/",
+            "image": "https://ikrehabilitation.irmakhvichia.workers.dev/ikr.webp",
+            "logo": "https://ikrehabilitation.irmakhvichia.workers.dev/logo.webp",
+            "email": "ikrehabilitation@gmail.com",
+            "telephone": "+995322423864",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "opens": "09:00",
+                "closes": "19:00"
+              }
+            ],
+            "sameAs": [
+              "https://www.facebook.com/profile.php?id=100063818393741"
+            ],
+            "subOrganization": [
+              {
+                "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#keda"
+              },
+              {
+                "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#khulo"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "ექვთიმე თაყაიშვილის 58",
+              "addressLocality": "ბათუმი",
+              "addressRegion": "აჭარა",
+              "addressCountry": "GE"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 41.6410399,
+              "longitude": 41.6282323
+            }
+          },
+          {
+            "@type": "MedicalClinic",
+            "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#keda",
+            "name": "ირმა ხვიჩიას რეაბილიტაციის ცენტრი — ქედის ფილიალი",
+            "url": "https://ikrehabilitation.irmakhvichia.workers.dev/",
+            "image": "https://ikrehabilitation.irmakhvichia.workers.dev/ikr.webp",
+            "parentOrganization": {
+              "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#batumi"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "შოთა რუსთაველის 7",
+              "addressLocality": "ქედა",
+              "addressRegion": "აჭარა",
+              "addressCountry": "GE"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 41.596931,
+              "longitude": 41.937229
+            }
+          },
+          {
+            "@type": "MedicalClinic",
+            "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#khulo",
+            "name": "ირმა ხვიჩიას რეაბილიტაციის ცენტრი — ხულოს ფილიალი",
+            "url": "https://ikrehabilitation.irmakhvichia.workers.dev/",
+            "image": "https://ikrehabilitation.irmakhvichia.workers.dev/ikr.webp",
+            "parentOrganization": {
+              "@id": "https://ikrehabilitation.irmakhvichia.workers.dev/#batumi"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "მ. აბაშიძის პირველი შესახვევი 3",
+              "addressLocality": "ხულო",
+              "addressRegion": "აჭარა",
+              "addressCountry": "GE"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 41.64328,
+              "longitude": 42.312358
+            }
+          }
+        ]
       }
     </script>
   </head>

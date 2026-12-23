@@ -73,7 +73,7 @@
   background: radial-gradient(circle, rgba(244, 114, 182, 0.25), transparent 70%);
   top: -120px;
   left: -100px;
-  animation: fizio-driftOrb 12s ease-in-out infinite;
+
 }
 
 .fizio-hero-orb.orb-2 {
@@ -82,7 +82,7 @@
   background: radial-gradient(circle, rgba(251, 191, 36, 0.12), transparent 70%);
   bottom: -80px;
   right: -60px;
-  animation: fizio-driftOrb 15s ease-in-out infinite reverse;
+
 }
 
 .fizio-hero-orb.orb-3 {
@@ -91,7 +91,7 @@
   background: radial-gradient(circle, rgba(96, 165, 250, 0.1), transparent 70%);
   top: 40%;
   left: 60%;
-  animation: fizio-driftOrb 20s ease-in-out infinite;
+
   animation-delay: -7s;
 }
 
@@ -141,7 +141,7 @@
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-  animation: fizio-pulse 2s infinite;
+
 }
 
 .fizio-hero-title {
@@ -151,8 +151,8 @@
   letter-spacing: -0.03em;
   color: #fff;
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease 0.15s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.06s, transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.06s;
 }
 
 .fizio-hero-title.title-in {
@@ -173,8 +173,8 @@
   line-height: 1.75;
   max-width: 660px;
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s;
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s, transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s;
 }
 
 .fizio-hero-sub.sub-in {
@@ -337,8 +337,8 @@
 /* ── Reveal ───────────────────────────────── */
 .fizio-reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
 }
 
 .fizio-reveal.fizio-reveal-in {
@@ -411,7 +411,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--fz-gold);
-  animation: fizio-pulse 2s infinite;
+
 }
 
 .fizio-sensory-title {

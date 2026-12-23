@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/navbar";
 import Hero from "./components/hero";
@@ -9,6 +9,9 @@ import Team from "./components/team";
 import Contact from "./components/contact";
 import Banner from "./components/banner";
 import PageLoader from "./components/pageLoader";
+import ChatLauncher from "./components/chat/ChatLauncher";
+import { SITE_URL, pageFor } from "./seo";
+import { BOOKING_HASH } from "./booking";
 // lazy-loaded routes — არ ჩაიტვირთება საწყის ბანდლში
 const ServicesPage = lazy(() => import("./pages/servicesPage"));
 const AboutPage = lazy(() => import("./pages/aboutPage"));
@@ -17,6 +20,7 @@ const GalleryPage = lazy(() => import("./pages/galleryPage"));
 const AdminRoot = lazy(() => import("./admin/AdminRoot"));
 const FizioPage = lazy(() => import("./pages/fizioPage"));
 const FizikuriPage = lazy(() => import("./pages/fizikuriPage"));
+const NotFoundPage = lazy(() => import("./pages/notFoundPage"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -31,6 +35,7 @@ function ScrollToTop() {
 
     // თუ ბრაუზერმა რენდერის შემდეგ სცადა წინა პოზიციაზე გადახტომა
     const timer = setTimeout(() => {
+      if (window.location.hash === BOOKING_HASH) return; // ფორმასთან მოვიდა
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }, 50);
 
@@ -88,26 +93,31 @@ function HomePage() {
 /* App */
 /* ───────────────────────────── */
 
-const PAGE_TITLES = {
-  "/": "ირმა ხვიჩიას რეაბილიტაციის ცენტრი | პროფესიონალური რეაბილიტაცია",
-  "/about": "ჩვენს შესახებ | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/services": "სერვისები | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/team": "სპეციალისტები | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/gallery": "გალერეა | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/contact": "კონტაქტი | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/fizio": "ფიზიოთერაპია | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/fizikuri": "ფიზიკური თერაპია | ირმა ხვიჩიას რეაბილიტაციის ცენტრი",
-  "/admin": "ადმინ პანელი",
-};
-
 function App() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith("/admin");
 
   useEffect(() => {
-    document.title = PAGE_TITLES[pathname] || PAGE_TITLES["/"];
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = "https://ikrehabilitation.irmakhvichia.workers.dev" + pathname;
+    // იგივე მონაცემები build-ზე HTML-შიც იწერება (vite.config.js);
+    // აქ მხოლოდ საიტის შიგნით გადასვლისას ახლდება.
+    const page = pageFor(pathname);
+    const path = pathname.replace(/\/+$/, "") || "/";
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
+    document.querySelector('meta[name="robots"]')
+      ?.setAttribute("content", page.noindex ? "noindex" : "index, follow");
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (page.noindex) {
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+      }
+      canonical.href = SITE_URL + path;
+    }
   }, [pathname]);
 
   return (
@@ -125,7 +135,7 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<Contact asPage />} />
           <Route path="/fizio" element={<FizioPage />} />
           <Route path="/fizikuri" element={<FizikuriPage />} />
 
@@ -133,9 +143,11 @@ function App() {
           <Route path="/admin" element={<AdminRoot />} />
 
           {/* fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+
+      {!isAdmin && <ChatLauncher />}
     </>
   );
 }

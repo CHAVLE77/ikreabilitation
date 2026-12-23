@@ -395,7 +395,7 @@ function SmallPhoto({ photo }) {
 
 function SmallCard({ photo, index, visible, onClick }) {
   return (
-    <div className={`gp-card gp-card--small ${visible ? "gp-card--in" : ""}`} style={{ transitionDelay: `${(index % 10) * 0.035}s` }} onClick={onClick}>
+    <div className={`gp-card gp-card--small ${visible ? "gp-card--in" : ""}`} style={{ transitionDelay: `${(index % 4) * 0.04}s` }} onClick={onClick}>
       <SmallPhoto photo={photo} />
       <div className="gp-card-shine" />
     </div>
@@ -407,7 +407,7 @@ function GridCard({ photo, index, visible, onClick }) {
   return (
     <div
       className={`gp-card ${photo.cols === 2 ? "gp-card--c2" : ""} ${photo.rows === 2 ? "gp-card--r2" : ""} ${visible ? "gp-card--in" : ""}`}
-      style={{ transitionDelay: `${index * 0.04}s` }}
+      style={{ transitionDelay: `${(index % 4) * 0.04}s` }}
       onClick={onClick}
     >
       <div className="gp-card-inner">
@@ -432,7 +432,7 @@ function GridCard({ photo, index, visible, onClick }) {
 /* ─────────── Masonry Card ─────────── */
 function MasonryCard({ photo, index, visible, onClick }) {
   return (
-    <div className={`gp-card gp-card--masonry ${visible ? "gp-card--in" : ""}`} style={{ transitionDelay: `${index * 0.035}s` }} onClick={onClick}>
+    <div className={`gp-card gp-card--masonry ${visible ? "gp-card--in" : ""}`} style={{ transitionDelay: `${(index % 4) * 0.04}s` }} onClick={onClick}>
       <div className="gp-card-inner" style={{ borderRadius: 20 }}>
         <div className="gp-card-img-wrap" style={{ height: "auto" }}>
           <img src={thumbUrl(photo.thumb, 400)} srcSet={thumbSrcSet(photo.thumb)} sizes={CARD_SIZES} alt={photo.alt} className="gp-card-img" style={{ height: "auto", minHeight: 180 }} loading={index < 8 ? "eager" : "lazy"} decoding="async" />
@@ -535,7 +535,7 @@ export default function GalleryPage() {
         .gp-btn-primary:hover { background: #1A6DD4; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(40,133,239,0.4); }
         .gp-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; background: transparent; border: 1.5px solid var(--gold-line); border-radius: 100px; color: var(--gold); font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.22s; }
         .gp-btn-ghost:hover { background: var(--gold-dim); border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px var(--gold-glow); }
-        .gp-toolbar { position: relative; z-index: 1; padding: 0 32px 32px; max-width: 1280px; margin: 0 auto; display: flex; justify-content: flex-end; opacity: 0; transform: translateY(14px); transition: opacity 0.5s 0.1s, transform 0.5s 0.1s; }
+        .gp-toolbar { position: relative; z-index: 1; padding: 0 32px 32px; max-width: 1280px; margin: 0 auto; display: flex; justify-content: flex-end; opacity: 0; transform: translateY(10px); transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1)0.1s, transform 0.5s cubic-bezier(0.22,1,0.36,1)0.1s; }
         .gp-toolbar--in { opacity: 1; transform: translateY(0); }
         .gp-view-toggle { display: flex; gap: 4px; background: var(--navy-mid); border: 1px solid var(--w08); border-radius: 12px; padding: 4px; }
         .gp-view-btn { padding: 8px 14px; border: none; border-radius: 8px; background: transparent; color: var(--w35); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; font-family: var(--font); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
@@ -543,7 +543,7 @@ export default function GalleryPage() {
         .gp-grid-section { position: relative; z-index: 1; padding: 0 32px 60px; max-width: 1280px; margin: 0 auto; }
         .gp-grid { display: grid; grid-template-columns: repeat(4, 1fr); auto-rows: 240px; gap: 18px; }
         .gp-grid--masonry { columns: 4; column-gap: 18px; display: block; }
-        .gp-card { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; opacity: 0; transform: scale(0.95) translateY(20px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+        .gp-card { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; opacity: 0; transform: translateY(10px); transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1); }
         .gp-card--in { opacity: 1; transform: scale(1) translateY(0); }
         .gp-card--c2 { grid-column: span 2; }
         .gp-card--r2 { grid-row: span 2; }
@@ -608,8 +608,8 @@ export default function GalleryPage() {
 
         <section className="gp-hero">
           <div className="gp-hero-grid" />
-          <p className="gp-hero-eyebrow">ფოტო გალერეა</p>
-          <h1 className="gp-hero-h1">ყოველი სურათი —<br /><em>ერთი ამბავია</em></h1>
+          <p className="gp-hero-eyebrow">ყოველი სურათი ერთი ამბავია</p>
+          <h1 className="gp-hero-h1">ჩვენი ცენტრი ბათუმში —<br /><em>ფოტო გალერეა</em></h1>
           <p className="gp-hero-sub">ჩვენი ცენტრის ცხოვრება სურათებში. თერაპია, სიხარული, განვითარება და ის განსაკუთრებული მომენტები, რომლებიც სიტყვებით ვერ გადმოიცემა.</p>
           <div className="gp-hero-cta-row">
             <button className="gp-btn-ghost"><a className="aboutLink" href="/about">ჩვენს შესახებ </a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>

@@ -1,6 +1,7 @@
+import { openBooking } from "../booking";
 import { useCallback, useEffect, useRef, useState } from "react";
 import team1 from "/team1.webp";
-import team2 from "/team2.webp";
+import team2 from "/team/gia-melikishvili.webp";
 import team3 from "/team3.webp";
 import "../team.css";
 
@@ -258,8 +259,7 @@ function ProfileModal({ person, onClose }) {
               onClick={() => {
                 sessionStorage.setItem("selectedSpecialist", person.name);
                 onClose();
-                const contactEl = document.getElementById("contact");
-                if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+                openBooking();
               }}
             >
               <PhoneIcon /> კონსულტაციის ჩაწერა
@@ -309,7 +309,7 @@ function TeamCard({ person, idx, isVisible, flipped, setFlipped, onOpenModal }) 
       style={{
         "--pc": person.color,
         "--pcr": person.colorRgb,
-        transitionDelay: `${(idx % 3) * 0.13}s`,
+        transitionDelay: `${(idx % 3) * 0.05}s`,
       }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -486,7 +486,7 @@ const Team = ({ preview = false }) => {
       ([e]) => {
         if (e.isIntersecting) setHeaderIn(true);
       },
-      { threshold: 0.12 },
+      { threshold: 0.05 },
     );
     if (sectionRef.current) hObs.observe(sectionRef.current);
 
@@ -500,7 +500,7 @@ const Team = ({ preview = false }) => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.04 },
     );
     cardRefs.current.forEach((c) => c && cObs.observe(c));
     return () => {

@@ -1,5 +1,7 @@
+import { BOOKING_PATH } from "../booking";
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import "../servicesGlow.css";
+import { Link, useNavigate } from "react-router-dom";
 import { SERVICES } from "../../data/services";
 import { FUNDING_PROGRAMS } from "../../data/services";
 import { INDIVIDUAL_PROGRAM } from "../../data/services";
@@ -48,7 +50,7 @@ function Modal({ service, onClose }) {
   const handleBook = () => {
     sessionStorage.setItem("selectedService", service.title);
     onClose();
-    navigate("/contact");
+    navigate(BOOKING_PATH);
   };
 
   return (
@@ -338,7 +340,7 @@ function Modal({ service, onClose }) {
 // ── Card ─────────────────────────────────────────────────────────────────────
 function ServiceCard({ service, idx, onOpen, onClick }) {
   const ref = useRef(null);
-  const visible = useInView(ref, 0.1);
+  const visible = useInView(ref, 0.04);
   const [hovered, setHovered] = useState(false);
 
   // If an external onClick is provided, use it; otherwise fall back to onOpen
@@ -357,7 +359,7 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
       style={{
         "--acc": service.accent,
         "--glow": service.glow,
-        transitionDelay: `${(idx % 3) * 0.1}s`,
+        transitionDelay: `${(idx % 3) * 0.05}s`,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -371,7 +373,15 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
       </div>
 
       <div className="card-body">
-        <h3 className="card-title">{service.title}</h3>
+        <h3 className="card-title">
+          {service.id === 10 ? (
+            <Link to="/fizio" onClick={(e) => e.stopPropagation()} style={{ color: "inherit", textDecoration: "none" }}>
+              {service.title}
+            </Link>
+          ) : (
+            service.title
+          )}
+        </h3>
         <p className="card-short">{service.short}</p>
         <p className="card-desc">{service.description}</p>
 
@@ -413,10 +423,9 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
           overflow: hidden;
           cursor: pointer;
           opacity: 0;
-          transform: translateY(44px) scale(0.96);
-          transition:
-            opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1),
+            transform 0.5s cubic-bezier(0.22,1,0.36,1),
             box-shadow 0.35s ease,
             border-color 0.35s ease;
           position: relative;
@@ -427,7 +436,7 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
           transform: translateY(0) scale(1);
         }
         .svc-card:hover {
-          transform: translateY(-10px) scale(1.018) !important;
+          transform: translateY(-4px) !important;
           border-color: rgba(251, 191, 36, 0.35);
           box-shadow:
             0 30px 60px rgba(0, 0, 0, 0.5),
@@ -590,7 +599,7 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
           box-shadow: 0 0 10px var(--acc, #fbbf24);
           opacity: 0;
           transition: opacity 0.3s ease;
-          animation: pulse-glow 2s infinite;
+
         }
         .svc-card:hover .card-glow-dot {
           opacity: 1;
@@ -629,7 +638,7 @@ function ServiceCard({ service, idx, onOpen, onClick }) {
 // ── Funding Program Card ──────────────────────────────────────────────────
 function FundingCard({ program, idx }) {
   const ref = useRef(null);
-  const visible = useInView(ref, 0.1);
+  const visible = useInView(ref, 0.04);
 
   return (
     <div
@@ -637,7 +646,7 @@ function FundingCard({ program, idx }) {
       className={`funding-card ${visible ? "funding-in" : ""}`}
       style={{
         "--acc": program.accent,
-        transitionDelay: `${(idx % 3) * 0.08}s`,
+        transitionDelay: `${(idx % 3) * 0.05}s`,
       }}
     >
       <div className="funding-accent" style={{ background: program.accent }} />
@@ -657,10 +666,9 @@ function FundingCard({ program, idx }) {
           border-radius: 18px;
           overflow: hidden;
           opacity: 0;
-          transform: translateY(30px) scale(0.97);
-          transition:
-            opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1),
+            transform 0.5s cubic-bezier(0.22,1,0.36,1),
             box-shadow 0.35s ease,
             border-color 0.35s ease;
           cursor: default;
@@ -673,7 +681,7 @@ function FundingCard({ program, idx }) {
         .funding-card:hover {
           border-color: rgba(251, 191, 36, 0.2);
           box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(251, 191, 36, 0.05) inset;
-          transform: translateY(-4px) scale(1.005) !important;
+          transform: translateY(-3px) !important;
         }
 
         .funding-accent {
@@ -749,7 +757,7 @@ function FundingCard({ program, idx }) {
 // ── Individual Program Component ─────────────────────────────────────────
 function IndividualProgram({ program }) {
   const ref = useRef(null);
-  const visible = useInView(ref, 0.1);
+  const visible = useInView(ref, 0.04);
 
   return (
     <div
@@ -784,10 +792,9 @@ function IndividualProgram({ program }) {
           border-radius: 18px;
           overflow: hidden;
           opacity: 0;
-          transform: translateY(30px) scale(0.97);
-          transition:
-            opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1),
+            transform 0.5s cubic-bezier(0.22,1,0.36,1),
             box-shadow 0.35s ease,
             border-color 0.35s ease;
           position: relative;
@@ -800,7 +807,7 @@ function IndividualProgram({ program }) {
         .individual-program:hover {
           border-color: rgba(251, 191, 36, 0.4);
           box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(251, 191, 36, 0.08) inset;
-          transform: translateY(-4px) scale(1.005) !important;
+          transform: translateY(-3px) !important;
         }
 
         .individual-accent {
@@ -949,12 +956,12 @@ export default function ServicesPage() {
         <div className="hero-inner" ref={headerRef}>
           <span className={`hero-badge ${headerVisible ? "badge-in" : ""}`}>
             <span className="badge-dot" />
-            ჩვენი მომსახურება
+            სრული მხარდაჭერა ყოველ ნაბიჯზე
           </span>
           <h1 className={`hero-title ${headerVisible ? "title-in" : ""}`}>
-            სრული მხარდაჭერა
+            რეაბილიტაციის სერვისები
             <br />
-            <span className="title-gold">ყოველ ნაბიჯზე</span>
+            <span className="title-gold">ბათუმში</span>
           </h1>
           <p className={`hero-sub ${headerVisible ? "sub-in" : ""}`}>
             გამოცდილი სპეციალისტების მრავალპროფილური გუნდი — ერთი ადგილი,
@@ -1052,12 +1059,12 @@ export default function ServicesPage() {
             <div className="cta-orb" />
             <div className="cta-content">
               <h3 className="cta-title">მზად ხართ პირველი ნაბიჯისთვის?</h3>
-              <p className="cta-sub">
+              <p className="cta-sub cta-sub--in">
                 ჩვენი გუნდი დაგეხმარებათ სწორი სერვისის არჩევაში — საწყისი
                 კონსულტაცია.
               </p>
             </div>
-            <a href="/contact" className="cta-btn">
+            <Link to={BOOKING_PATH} className="cta-btn">
               ჩაეწერე კონსულტაციაზე
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                 <path
@@ -1068,7 +1075,7 @@ export default function ServicesPage() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -1143,7 +1150,7 @@ export default function ServicesPage() {
             background: radial-gradient(circle, rgba(0, 102, 204, 0.35), transparent 70%);
             top: -120px;
             left: -100px;
-            animation: driftOrb 12s ease-in-out infinite;
+
           }
           .orb-2 {
             width: 400px;
@@ -1151,7 +1158,7 @@ export default function ServicesPage() {
             background: radial-gradient(circle, rgba(251, 191, 36, 0.15), transparent 70%);
             bottom: -80px;
             right: -60px;
-            animation: driftOrb 15s ease-in-out infinite reverse;
+
           }
           .orb-3 {
             width: 300px;
@@ -1159,7 +1166,7 @@ export default function ServicesPage() {
             background: radial-gradient(circle, rgba(96, 165, 250, 0.12), transparent 70%);
             top: 40%;
             left: 60%;
-            animation: driftOrb 20s ease-in-out infinite;
+
             animation-delay: -7s;
           }
 
@@ -1189,8 +1196,8 @@ export default function ServicesPage() {
             text-transform: uppercase;
             color: #fbbf24;
             opacity: 0;
-            transform: translateY(20px) scale(0.95);
-            transition: opacity 0.7s ease, transform 0.7s ease;
+            transform: translateY(10px);
+            transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
           }
           .hero-badge.badge-in {
             opacity: 1;
@@ -1201,7 +1208,7 @@ export default function ServicesPage() {
             height: 7px;
             border-radius: 50%;
             background: #fbbf24;
-            animation: pulse 2s infinite;
+
           }
 
           .hero-title {
@@ -1211,9 +1218,9 @@ export default function ServicesPage() {
             letter-spacing: -0.03em;
             color: #fff;
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s ease 0.15s,
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+            transform: translateY(10px);
+            transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.06s,
+              transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.06s;
           }
           .hero-title.title-in {
             opacity: 1;
@@ -1232,8 +1239,8 @@ export default function ServicesPage() {
             line-height: 1.75;
             max-width: 620px;
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s;
+            transform: translateY(10px);
+            transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s, transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s;
           }
           .hero-sub.sub-in {
             opacity: 1;
@@ -1360,7 +1367,7 @@ export default function ServicesPage() {
             height: 6px;
             border-radius: 50%;
             background: #fbbf24;
-            animation: pulse 2s infinite;
+
           }
 
           .svc-grid {
@@ -1411,8 +1418,8 @@ export default function ServicesPage() {
             gap: 2rem;
             margin-bottom: 2.2rem;
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
+            transform: translateY(10px);
+            transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
             position: relative;
             z-index: 1;
           }
@@ -1444,7 +1451,7 @@ export default function ServicesPage() {
             height: 6px;
             border-radius: 50%;
             background: #60a5fa;
-            animation: pulse 2s infinite;
+
           }
 
           .funding-title-main {

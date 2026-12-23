@@ -841,7 +841,14 @@ export default function AdminRoot() {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => setSession(data.session ?? null));
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => setSession(s ?? null));
-    return () => subscription.unsubscribe();
+    // საიტზე დაბრუნება, დახურვა ან სხვა მისამართზე გადასვლა ასრულებს სესიას
+    const signOut = () => supabase.auth.signOut({ scope: "local" });
+    window.addEventListener("pagehide", signOut);
+    return () => {
+      window.removeEventListener("pagehide", signOut);
+      subscription.unsubscribe();
+      signOut();
+    };
   }, []);
 
   if (!supabase) {

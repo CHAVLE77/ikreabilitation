@@ -1,4 +1,6 @@
+import { openBooking } from "../booking";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import serv1 from "/gal6.webp";
 import serv2 from "/serv2.webp";
 import serv3 from "/serv3.webp";
@@ -174,8 +176,7 @@ function ServiceModal({ service, onClose }) {
             onClick={() => {
               sessionStorage.setItem("selectedService", service.title);
               onClose();
-              const contactEl = document.getElementById("contact");
-              if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+              openBooking();
             }}
           >
             კონსულტაცია
@@ -220,7 +221,7 @@ function ServiceCard({
     <div
       ref={cardRef}
       className={`svc-card-shell ${visible ? "card-in" : ""}`}
-      style={{ transitionDelay: `${(idx % 4) * 0.11}s` }}
+      style={{ transitionDelay: `${(idx % 3) * 0.05}s` }}
     >
       <div
         ref={innerRef}
@@ -297,7 +298,7 @@ const Services = ({ preview = false }) => {
       ([e]) => {
         if (e.isIntersecting) setHeaderVisible(true);
       },
-      { threshold: 0.15 },
+      { threshold: 0.05 },
     );
     if (sectionRef.current) hObs.observe(sectionRef.current);
 
@@ -310,7 +311,7 @@ const Services = ({ preview = false }) => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+      { threshold: 0.04 },
     );
     cardRefs.current.forEach((c) => c && cObs.observe(c));
 
@@ -367,12 +368,12 @@ const Services = ({ preview = false }) => {
               </span>
             </a>
           ) : (
-            <a href="#contact" className="svc-btn filled">
-              კონსულტაცია
+            <Link to="/services" className="svc-btn filled">
+              იხილეთ მეტი
               <span className="btn-arr">
                 <ArrowIcon />
               </span>
-            </a>
+            </Link>
           )}
         </div>
       </div>

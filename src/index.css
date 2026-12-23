@@ -48,4 +48,39 @@
   src: url('/fonts/noto-sans-georgian-v48-georgian-900.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+/* გახსნილი ქარდების (ფანჯრების) ლურჯი სქროლბარი */
+.modal-box::-webkit-scrollbar,
+.svm-box::-webkit-scrollbar,
+.blue-scroll::-webkit-scrollbar,
+.pm-content::-webkit-scrollbar { width: 10px; }
+.modal-box::-webkit-scrollbar-track,
+.svm-box::-webkit-scrollbar-track,
+.blue-scroll::-webkit-scrollbar-track,
+.pm-content::-webkit-scrollbar-track { background: transparent; margin: 16px 0; }
+.modal-box::-webkit-scrollbar-thumb,
+.svm-box::-webkit-scrollbar-thumb,
+.blue-scroll::-webkit-scrollbar-thumb,
+.pm-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4aa3ff, #1d5fd0);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+.modal-box::-webkit-scrollbar-thumb:hover,
+.svm-box::-webkit-scrollbar-thumb:hover,
+.blue-scroll::-webkit-scrollbar-thumb:hover,
+.pm-content::-webkit-scrollbar-thumb:hover { background-color: #6bb6ff; }
+
+
+/* ვისაც მოწყობილობაზე მოძრაობა შემცირებული აქვს, საიტიც მშვიდად უნდა დახვდეს */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -99,7 +99,7 @@ function useInView(ref, threshold = 0.1) {
 // ── Equipment Card ──────────────────────────────────────────────────────────
 function EquipmentCard({ item, idx }) {
   const ref = useRef(null);
-  const visible = useInView(ref, 0.1);
+  const visible = useInView(ref, 0.04);
 
   return (
     <article
@@ -107,7 +107,7 @@ function EquipmentCard({ item, idx }) {
       className={`equip-card ${visible ? "equip-in" : ""}`}
       style={{
         "--acc": item.accent,
-        transitionDelay: `${(idx % 3) * 0.08}s`,
+        transitionDelay: `${(idx % 3) * 0.05}s`,
       }}
     >
       <div className="equip-accent" style={{ background: item.accent }} />
@@ -127,10 +127,9 @@ function EquipmentCard({ item, idx }) {
           border-radius: 18px;
           overflow: hidden;
           opacity: 0;
-          transform: translateY(30px) scale(0.97);
-          transition:
-            opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1),
+            transform 0.5s cubic-bezier(0.22,1,0.36,1),
             box-shadow 0.35s ease,
             border-color 0.35s ease;
           position: relative;
@@ -142,7 +141,7 @@ function EquipmentCard({ item, idx }) {
         .equip-card:hover {
           border-color: rgba(251, 191, 36, 0.2);
           box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(251, 191, 36, 0.05) inset;
-          transform: translateY(-4px) scale(1.005) !important;
+          transform: translateY(-3px) !important;
         }
 
         .equip-accent {
@@ -217,19 +216,6 @@ function EquipmentCard({ item, idx }) {
 
 // ── Main Component ──────────────────────────────────────────────────────────
 export default function FizioPage() {
-  // ── SEO (title & meta) ──
-  useEffect(() => {
-    document.title = "ფიზიკური თერაპია | თანამედროვე აპარატები და სენსორული ოთახი";
-    const metaDesc = document.createElement("meta");
-    metaDesc.name = "description";
-    metaDesc.content =
-      "ფიზიკური თერაპიის მომსახურება: ფონოფორები, ელექტროფორები, ლაზერთერაპია, UVCh თერაპია და სენსორული ოთახი ბავშვებისთვის.";
-    document.head.appendChild(metaDesc);
-    return () => {
-      document.head.removeChild(metaDesc);
-    };
-  }, []);
-
   const heroRef = useRef(null);
   const heroVisible = useInView(heroRef, 0.15);
 
@@ -249,9 +235,9 @@ export default function FizioPage() {
             ფიზიკური თერაპია
           </span>
           <h1 className={`hero-title ${heroVisible ? "title-in" : ""}`}>
-            თანამედროვე ფიზიოთერაპიული
+            თანამედროვე ფიზიოთერაპია
             <br />
-            <span className="title-gold">აპარატები</span>
+            <span className="title-gold">ბათუმში</span>
           </h1>
           <p className={`hero-sub ${heroVisible ? "sub-in" : ""}`}>
             ჩვენს ცენტრში გამოყენებულია უახლესი თაობის ფიზიოთერაპიული მოწყობილობები,
@@ -413,7 +399,7 @@ export default function FizioPage() {
           background: radial-gradient(circle, rgba(244, 114, 182, 0.25), transparent 70%);
           top: -120px;
           left: -100px;
-          animation: driftOrb 12s ease-in-out infinite;
+
         }
         .orb-2 {
           width: 400px;
@@ -421,7 +407,7 @@ export default function FizioPage() {
           background: radial-gradient(circle, rgba(251, 191, 36, 0.12), transparent 70%);
           bottom: -80px;
           right: -60px;
-          animation: driftOrb 15s ease-in-out infinite reverse;
+
         }
         .orb-3 {
           width: 300px;
@@ -429,7 +415,7 @@ export default function FizioPage() {
           background: radial-gradient(circle, rgba(96, 165, 250, 0.1), transparent 70%);
           top: 40%;
           left: 60%;
-          animation: driftOrb 20s ease-in-out infinite;
+
           animation-delay: -7s;
         }
 
@@ -459,8 +445,8 @@ export default function FizioPage() {
           text-transform: uppercase;
           color: #f472b6;
           opacity: 0;
-          transform: translateY(20px) scale(0.95);
-          transition: opacity 0.7s ease, transform 0.7s ease;
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
         }
         .hero-badge.badge-in {
           opacity: 1;
@@ -471,7 +457,7 @@ export default function FizioPage() {
           height: 7px;
           border-radius: 50%;
           background: #f472b6;
-          animation: pulse 2s infinite;
+
         }
 
         .hero-title {
@@ -481,9 +467,9 @@ export default function FizioPage() {
           letter-spacing: -0.03em;
           color: #fff;
           opacity: 0;
-          transform: translateY(40px);
-          transition: opacity 0.8s ease 0.15s,
-            transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.06s,
+            transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.06s;
         }
         .hero-title.title-in {
           opacity: 1;
@@ -502,8 +488,8 @@ export default function FizioPage() {
           line-height: 1.75;
           max-width: 620px;
           opacity: 0;
-          transform: translateY(30px);
-          transition: opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s;
+          transform: translateY(10px);
+          transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s, transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s;
         }
         .hero-sub.sub-in {
           opacity: 1;
@@ -623,7 +609,7 @@ export default function FizioPage() {
           height: 6px;
           border-radius: 50%;
           background: #fbbf24;
-          animation: pulse 2s infinite;
+
         }
 
         .sensory-title {

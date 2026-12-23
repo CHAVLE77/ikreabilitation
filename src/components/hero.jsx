@@ -1,3 +1,4 @@
+import { openBooking } from "../booking";
 import { useEffect, useRef, useState } from "react";
 import { Heart, Award, ArrowRight, ChevronDown, Sparkles, Quote } from "lucide-react";
 // ფაილები: node build-hero-images.cjs (src/assets/hero-masters → public)
@@ -173,7 +174,7 @@ export default function Hero() {
           <span className="badge anim-item anim-1">
             <Sparkles className="badge-icon" />
             <span className="badge-dot" />
-            განვითარებისა და თერაპიის ცენტრი
+            განვითარებისა და თერაპიის ცენტრი ბათუმში
           </span>
 
           <h1 className={"hero-heading" + (mounted ? " chars-visible" : "")}>
@@ -204,7 +205,7 @@ export default function Hero() {
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => smoothScroll("#contact")}
+              onClick={openBooking}
             >
               <Heart size={16} />
               <span>ჩაეწერე კონსულტაციაზე</span>
@@ -386,7 +387,7 @@ export default function Hero() {
           width: 0.45em; height: 0.45em; border-radius: 50%;
           background: #FBBF24;
           box-shadow: 0 0 0 0 rgba(251,191,36,0.6);
-          animation: dotPulse 2.2s ease-in-out infinite;
+
           flex-shrink: 0;
         }
         @keyframes dotPulse {

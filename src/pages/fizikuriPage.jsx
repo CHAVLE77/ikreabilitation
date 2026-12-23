@@ -64,7 +64,13 @@ function useInView(ref, threshold = 0.1) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
+      ([entry]) => {
+        // ერთხელ გამოჩნდება და აღარ ქრება უკან სქროლისას
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
       { threshold }
     );
     if (ref.current) observer.observe(ref.current);
@@ -78,7 +84,7 @@ function useInView(ref, threshold = 0.1) {
 
 function Reveal({ children, delay = 0 }) {
   const ref = useRef(null);
-  const visible = useInView(ref, 0.1);
+  const visible = useInView(ref, 0.04);
 
   return (
     <div
@@ -119,14 +125,14 @@ function FizikuriPage() {
             რეაბილიტაცია
           </span>
           <h1 className={`fizio-hero-title${heroVisible ? " title-in" : ""}`}>
-            <span className="fizio-title-gold">ფიზიკური თერაპია</span>
+            <span className="fizio-title-gold">ფიზიკური თერაპია ბათუმში</span>
           </h1>
           <p className={`fizio-hero-sub${heroVisible ? " sub-in" : ""}`}>
             ფიზიკური თერაპია წარმოადგენს თანამედროვე, მტკიცებულებებზე დაფუძნებულ სამედიცინო მიმართულებას,
             რომელიც მიზნად ისახავს საყრდენ-მამოძრავებელი და ნერვული სისტემის ფუნქციის აღდგენას, ტკივილის
             შემცირებას, მოძრაობის გაუმჯობესებასა და პაციენტის ყოველდღიური აქტივობის ხარისხის ამაღლებას.
           </p>
-          <Link to="/" className="fizio-hero-cta">
+          <Link to="/fizio" className="fizio-hero-cta">
             აპარატები და სენსორული ოთახი
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -166,7 +172,7 @@ function FizikuriPage() {
           </Reveal>
           <div className="fizio-pt-card-grid">
             {SERVICES.map((item, i) => (
-              <Reveal key={item} delay={Math.min(i, 8) * 60}>
+              <Reveal key={item} delay={(i % 4) * 40}>
                 <div className="fizio-pt-card">
                   <span className="fizio-pt-num">{String(i + 1).padStart(2, "0")}</span>
                   <span>{item}</span>
@@ -186,7 +192,7 @@ function FizikuriPage() {
           </Reveal>
           <div className="fizio-pt-card-grid">
             {INDICATIONS.map((item, i) => (
-              <Reveal key={item} delay={Math.min(i, 8) * 60}>
+              <Reveal key={item} delay={(i % 4) * 40}>
                 <div className="fizio-pt-card">
                   <CheckIcon />
                   <span>{item}</span>
