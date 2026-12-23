@@ -30,7 +30,20 @@
 
 .gr-rate { display: flex; flex-direction: column; align-items: center; width: 312px; }
 .gr-stars { display: flex; justify-content: center; color: #FBBC04; }
-.gr-legend { width: 100%; margin: 0 0 10px; padding: 0; font-size: 16px; font-weight: 600; text-align: center; color: #fff; }
+.gr-ask { display: flex; align-items: center; justify-content: center; min-height: 30px; margin-bottom: 8px; }
+.gr-legend { margin: 0; font-size: 16px; font-weight: 600; text-align: center; color: #fff; }
+.gr-thanks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-light);
+  animation: gr-in 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.gr-thanks svg { fill: currentColor; }
+@keyframes gr-in { from { opacity: 0; transform: translateY(6px); } }
 .gr-star { position: relative; display: flex; padding: 6px 4px; border-radius: 10px; color: inherit; }
 .gr-star svg { fill: rgba(251,188,4,0.1); transition: fill 0.15s ease; }
 .gr-star--on svg { fill: #FBBC04; }
